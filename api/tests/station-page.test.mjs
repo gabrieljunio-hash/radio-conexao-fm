@@ -55,3 +55,9 @@ test("rejects invalid status and empty name", async () => {
   assert.equal((await call(db(), { method: "POST", body: { status: "x" } })).status, 400);
   assert.equal((await call(db(), { method: "POST", body: { name: " " } })).status, 400);
 });
+test("lists pages with their status, only with a valid token", async () => {
+  const DB = { prepare: () => ({ async all() { return { results: [{ id: 7, status: "draft", chars: 0 }] }; } }) };
+  const get = token => worker.fetch(new Request("https://api.example.com/api/admin/pages", { headers: { Authorization: `Bearer ${token}` } }), { DB, ADMIN_TOKEN: TOKEN });
+  assert.equal((await get("x")).status, 401);
+  assert.equal((await (await get(TOKEN)).json()).pages[0].status, "draft");
+});

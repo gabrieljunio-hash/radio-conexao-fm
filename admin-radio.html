@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Páginas das rádios | Administração</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#29384e;--muted:#9aabc2;--text:#f4f7fb;--accent:#f3b638}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(100% - 20px,700px);margin:16px auto 60px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}a{color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+input,select,textarea,button{font:inherit;border-radius:9px}input,select,textarea{width:100%;padding:11px 12px;color:var(--text);background:#0b1423;border:1px solid #35465f;margin:4px 0 10px}
+textarea{min-height:130px}label{display:block;font-size:13px;color:#c4d0df}button{border:0;padding:10px 14px;background:var(--accent);color:#17130a;font-weight:700;cursor:pointer}
+button.secondary{background:#26364d;color:var(--text)}.item{width:100%;text-align:left;margin:4px 0}
+.hidden{display:none!important}.status{padding:10px 12px;border-radius:9px;background:#1c2b40;margin:10px 0;font-size:13px;white-space:pre-wrap}
+.status.error{background:#48252e;color:#ffdadd}.status.ok{background:#153c31;color:#c9ffdf}
+</style>
+</head>
+<body><main>
+<header><h1>Páginas das rádios</h1><a href="admin.html">Voltar ao painel</a></header>
+<div id="msg" class="status hidden" role="status"></div>
+<section id="list" class="panel">
+  <label>Buscar<input id="q" placeholder="Nome ou cidade"></label>
+  <label>Mostrar<select id="filter"><option value="">Todas</option><option value="empty">Sem texto</option><option value="draft">Rascunho</option><option value="review">Em revisão</option><option value="published">Publicadas</option></select></label>
+  <p id="count" class="muted"></p><div id="items"></div>
+</section>
+<form id="form" class="panel hidden">
+  <h2 id="title"></h2>
+  <label>Nome<input name="name" maxlength="120" required></label>
+  <label>Cidade<input name="city" maxlength="100"></label>
+  <label>Estado<input name="state" maxlength="80"></label>
+  <label>Frequência<input name="frequency" maxlength="40"></label>
+  <label>Site oficial<input name="website_url" maxlength="500"></label>
+  <label>Logo (endereço)<input name="logo_url" maxlength="500"></label>
+  <label>Resumo<textarea name="description" maxlength="500"></textarea></label>
+  <label>Texto da página<textarea name="long_text" maxlength="8000"></textarea></label>
+  <label>Programação<textarea name="schedule" maxlength="3000"></textarea></label>
+  <label>Redes sociais<textarea name="social_links" maxlength="1000"></textarea></label>
+  <label>Fontes das informações<textarea name="source_notes" maxlength="1000"></textarea></label>
+  <label>Status<select name="status"><option value="draft">Rascunho</option><option value="review">Em revisão</option><option value="published">Publicada</option></select></label>
+  <div id="check" class="status"></div>
+  <h2>Prévia no Google (aproximada)</h2><div class="status"><strong id="pt"></strong><br><span id="pd"></span></div>
+  <div class="row"><button>Salvar</button><button type="button" id="back" class="secondary">Voltar à lista</button></div>
+</form>
+</main>
+<script>
+const API = "https://radio-conexao-api.bieljuniho.workers.dev";
+const $ = id => document.getElementById(id);
+const form = $("form");
+const token = sessionStorage.getItem("radioAdminToken") || "";
+const ERRORS = { migration_pending: "Falta criar a tabela nova no banco (migração 0006).", page_incomplete: "Para publicar, complete os itens da lista.", invalid_url: "Site ou logo precisa começar com http:// ou https://." };
+let pages = [], current = null, dirty = false;
+
+function say(text, type = "") { $("msg").textContent = text; $("msg").className = "status " + type; $("msg").scrollIntoView({ block: "nearest" }); }
+async function api(path, options = {}) {
+  const res = await fetch(API + path, { ...options, headers: { Authorization: "Bearer " + token, ...(options.body ? { "Content-Type": "application/json" } : {}) } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(ERRORS[data.error] || data.error || "Falha na API (" + res.status + ")");
+  return data;
+}
+function render() {
+  const q = $("q").value.trim().toLowerCase(), f = $("filter").value;
+  const found = pages.filter(p => (p.name + " " + (p.city || "")).toLowerCase().includes(q) && (!f || (f === "empty" ? !p.chars : p.status === f)));
+  $("count").textContent = found.length + " rádios";
+  $("items").replaceChildren(...found.map(p => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "secondary item";
+    b.textContent = p.name + " (" + ({ draft: "rascunho", review: "em revisão", published: "publicada" })[p.status] + ", " + p.chars + " caracteres)";
+    b.onclick = () => open(p.id);
+    return b;
+  }));
+}
+function update() {
+  const v = form.elements;
+  const items = [["Cidade", v.city.value.trim()], ["Texto com 600 caracteres (" + v.long_text.value.trim().length + ")", v.long_text.value.trim().length >= 600], ["Fontes das informações", v.source_notes.value.trim()]];
+  $("check").textContent = items.map(([label, ok]) => (ok ? "✅ " : "⬜ ") + label).join("\n");
+  $("pt").textContent = v.name.value + (v.city.value ? " ao vivo, " + v.city.value : " ao vivo");
+  $("pd").textContent = v.description.value.slice(0, 160) || "Sem resumo.";
+}
+function view(editing) { form.classList.toggle("hidden", !editing); $("list").classList.toggle("hidden", editing); }
+async function open(id) {
+  try {
+    const data = await api("/api/admin/stations/" + id);
+    const values = { ...data.station, ...data.page };
+    for (const el of form.elements) if (el.name) el.value = values[el.name] || "";
+    current = id; dirty = false; $("title").textContent = data.station.name; $("msg").classList.add("hidden"); view(true); update();
+  } catch (err) { say(err.message, "error"); }
+}
+async function load() {
+  try { pages = (await api("/api/admin/pages")).pages; render(); }
+  catch (err) { say(err.message, "error"); }
+}
+$("q").oninput = $("filter").onchange = render;
+form.oninput = () => { dirty = true; update(); };
+form.onsubmit = async event => {
+  event.preventDefault();
+  try {
+    await api("/api/admin/stations/" + current, { method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    dirty = false; say("Salvo.", "ok"); load();
+  } catch (err) { say(err.message, "error"); }
+};
+$("back").onclick = () => { if (!dirty || $("back").dataset.sure) { delete $("back").dataset.sure; view(false); } else { $("back").dataset.sure = "1"; say("Há alterações não salvas. Toque de novo para descartar.", "error"); } };
+if (token) load(); else { view(false); $("list").classList.add("hidden"); say("Entre primeiro no painel (admin.html) e volte aqui na mesma aba.", "error"); }
+</script>
+</body></html>

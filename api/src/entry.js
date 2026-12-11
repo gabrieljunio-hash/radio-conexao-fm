@@ -16,6 +16,14 @@ function missingFields(station, page) {
   return missing;
 }
 
+async function listPages(env, headers) {
+  const { results } = await env.DB.prepare(
+    `SELECT s.id, s.name, s.city, s.state, COALESCE(p.status, 'draft') AS status, length(COALESCE(p.long_text, '')) AS chars
+     FROM stations s LEFT JOIN station_pages p ON p.station_id = s.id ORDER BY s.name COLLATE NOCASE`
+  ).all();
+  return new Response(JSON.stringify({ pages: results }), { headers });
+}
+
 async function handleStation(request, env, id, headers) {
   const reply = (data, status = 200) => new Response(JSON.stringify(data), { status, headers });
   const station = await env.DB.prepare(
@@ -62,13 +70,14 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const match = url.pathname.match(/^\/api\/admin\/stations\/(\d+)$/);
-    if (!match || !["GET", "POST"].includes(request.method) || !env.DB) return api.fetch(request, env, ctx);
+    const isList = request.method === "GET" && url.pathname === "/api/admin/pages";
+    if (!(isList || (match && ["GET", "POST"].includes(request.method))) || !env.DB) return api.fetch(request, env, ctx);
 
     // Reaproveita a autenticação e o CORS do painel: uma rota inexistente responde 404 só se o token for válido.
     const auth = await api.fetch(new Request(new URL("/api/admin/_auth", url), { headers: request.headers }), env, ctx);
     if (auth.status !== 404) return auth;
     try {
-      return await handleStation(request, env, Number(match[1]), auth.headers);
+      return isList ? await listPages(env, auth.headers) : await handleStation(request, env, Number(match[1]), auth.headers);
     } catch (error) {
       const noTable = String(error?.message).includes("no such table");
       return new Response(JSON.stringify({ error: noTable ? "migration_pending" : "admin_operation_failed" }),
