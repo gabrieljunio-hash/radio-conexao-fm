@@ -278,7 +278,7 @@ test("manual station creation cannot bypass the server-side audio test", async (
       new Request("https://api.example.com/api/admin/stations", {
         method: "POST",
         headers: { Authorization: "Bearer test-secret-0123456789-abcdefghijklmnop", "Content-Type": "application/json" },
-        body: JSON.stringify({ name: "Rádio Teste", stream_url: "https://stream.example.test/live" })
+        body: JSON.stringify({ name: "Rádio Teste", stream_url: "https://stream.example.test/live", city: "Campinas", state: "São Paulo" })
       }),
       { DB: mockDb(), ADMIN_TOKEN: "test-secret-0123456789-abcdefghijklmnop" }
     );
@@ -505,4 +505,19 @@ test("GET /api/catalog/filters returns available country, language, region, city
   assert.ok(calls.some(sql => sql.includes("GROUP BY country_code, state")));
   assert.ok(calls.some(sql => sql.includes("GROUP BY country_code, state, city")));
   assert.ok(calls.some(sql => sql.includes("GROUP BY c.id, c.slug, c.name")));
+});
+
+test("admin batch import rejects http, missing city and duplicates with reasons", async () => {
+  const DB = mockDb();
+  const response = await worker.fetch(new Request("https://api.example.com/api/admin/import/radio-browser", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: ORIGIN, Authorization: "Bearer " + "x".repeat(40) },
+    body: JSON.stringify({ stations: [
+      { stationuuid: "123e4567-e89b-12d3-a456-426614174000", name: "Rádio HTTP", stream_url: "http://stream.example.com/live", city: "Campinas", state: "São Paulo" },
+      { stationuuid: "223e4567-e89b-12d3-a456-426614174000", name: "Rádio Sem Cidade", stream_url: "https://stream.example.com/live", state: "São Paulo" }
+    ] })
+  }), { DB, ADMIN_TOKEN: "x".repeat(40) });
+  assert.equal(response.status, 400);
+  const data = await response.json();
+  assert.deepEqual(data.rejected.map((r) => r.reason), ["stream_must_be_https", "city_required"]);
 });
