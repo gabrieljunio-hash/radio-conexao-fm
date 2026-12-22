@@ -40,3 +40,5 @@ A página inicial consulta o diretório comunitário Radio Browser para carregar
 No arquivo `index.html`, procure `const RADIO_STATIONS`. Em cada estação manual, troque `streamUrl:""` por um endereço direto de áudio autorizado pela emissora. Links para páginas comuns não funcionam como stream. Algumas estações bloqueiam reprodução externa; use HTTPS sempre que possível.
 
 As estações demonstrativas iniciais ainda não têm áudio configurado; as estações reais são carregadas do diretório quando a página abre. Os favoritos ficam salvos localmente no navegador do dispositivo atual e não sincronizam automaticamente entre aparelhos. A página de favoritos usa `noindex` porque o conteúdo é pessoal e local ao dispositivo.
+
+Medição: Cloudflare Web Analytics ativado no projeto Pages (2026-12-22).
