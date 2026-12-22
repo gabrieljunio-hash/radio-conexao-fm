@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyEditorial, buildRedirects, buildRobots, buildStationPage, buildSitemap, escapeHtml, enrichStation, enrichStations, isUsefulStationDescription, isIndexableStationPage, siteBaseUrl } from "./generate-radio-pages.mjs";
+import { applyEditorial, buildCollectionPage, buildCollections, buildRedirects, buildRobots, buildStationPage, buildSitemap, escapeHtml, enrichStation, enrichStations, isUsefulStationDescription, isIndexableStationPage, siteBaseUrl } from "./generate-radio-pages.mjs";
 
 const station = {
   slug: "radio-teste",
@@ -252,4 +252,37 @@ test("base do site é configurável por SITE_URL e reescreve sitemap e robots", 
   );
   assert.match(xml, /https:\/\/conexaofm\.example\.com\/sobre\.html/);
   assert.match(buildRobots("https://conexaofm.example.com"), /Sitemap: https:\/\/conexaofm\.example\.com\/sitemap\.xml/);
+});
+
+test("coleções cidade/gênero só com rádios curadas suficientes e entram no sitemap", () => {
+  const mk = (slug, name, categories, cityLabel) => ({ ...station, slug, name });
+  const stations = applyEditorial([
+    mk("a", "Rádio A", ["pop"], "Campinas (SP)"), mk("b", "Rádio B", ["pop"], "Campinas (SP)"),
+    mk("c", "Rádio C", ["pop"], "Campinas (SP)"), mk("d", "Rádio D", ["rock"], "Campinas (SP)")
+  ], { stations: {
+    a: { ...editorialEntry, slug: "radio-a", categories: ["pop"] },
+    b: { ...editorialEntry, slug: "radio-b", categories: ["pop"] },
+    c: { ...editorialEntry, slug: "radio-c", categories: ["pop"] },
+    d: { ...editorialEntry, slug: "radio-d", categories: ["rock"] }
+  } });
+  const editorial = { collections: [
+    { slug: "radios-de-campinas", title: "Rádios de Campinas online", summary: "Rádios de Campinas.",
+      match: { cityLabel: "Campinas (SP)" }, paragraphs: editorialEntry.paragraphs },
+    { slug: "radio-pop-online", title: "Rádio pop online", summary: "Pop online.", minStations: 3,
+      match: { categories: ["pop"] }, paragraphs: editorialEntry.paragraphs }
+  ] };
+  const collections = buildCollections(stations, editorial);
+  assert.equal(collections[0].stations.length, 4);
+  assert.equal(collections[1].stations.length, 3);
+  const html = buildCollectionPage(collections[0]);
+  assert.match(html, /name="robots" content="index,follow"/);
+  assert.match(html, /rel="canonical" href="https:\/\/radio-conexao-fm\.pages\.dev\/radios-de-campinas\/"/);
+  assert.match(html, /href="\/radio\/radio-a\/"/);
+  assert.match(buildStationPage(stations[0]), /href="\/radios-de-campinas\/"/);
+  const xml = buildSitemap("<urlset><url><loc>https://radio-conexao-fm.pages.dev/radios-de-campinas/</loc></url></urlset>", stations, undefined, collections);
+  assert.equal((xml.match(/radios-de-campinas/g) || []).length, 1);
+  assert.match(xml, /\/radio-pop-online\//);
+  assert.throws(() => buildCollections(stations, { collections: [
+    { slug: "radio-rock-online", title: "Rock", match: { categories: ["rock"] }, paragraphs: editorialEntry.paragraphs }
+  ] }), /página fina/);
 });
