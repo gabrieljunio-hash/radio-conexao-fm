@@ -1,5 +1,5 @@
 {
-  "note": "Curadoria editorial da Conexão FM: rádios do estado de São Paulo com transmissão verificada (data/radio-status.json ou teste direto do stream do catálogo em 2026-12-22). Texto próprio, escrito só com fatos do catálogo (nome, localidade, frequência presente no nome/cadastro, estilos/tags) e orientação de escuta. Nada de história, fundação, locutores ou grade inventados. A chave é o slug atual do catálogo; slug é o endereço público legível da página.",
+  "note": "Curadoria editorial da Conexão FM: rádios do estado de São Paulo com transmissão verificada (data/radio-status.json ou teste direto do stream do catálogo em 2026-12-22). Texto próprio, escrito só com fatos do catálogo (nome, localidade, frequência presente no nome/cadastro, estilos/tags) e orientação de escuta. Nada de história, fundação, locutores ou grade inventados. A chave é o slug atual do catálogo; slug é o endereço público legível da página. Fase 2 (2026-12-22): interior de SP — Jovem Pan Campinas 94.3 e Jovem Pan Sorocaba 91.1 entraram com stream https testado direto (áudio MPEG 128 kbps); CBN Campinas 99.1 fora (stream do catálogo responde 404 e o site oficial não expõe stream evidente), Educativa Campinas 101.9 e 012 Rock News fora (stream só http no catálogo; o player em site https bloqueia http — 012 responde em https na mesma URL, falta corrigir o cadastro no banco). Coleções cidade/gênero em 'collections': só onde há 4+ rádios curadas.",
   "stations": {
     "cbn-sao-paulo-52994d67": {
       "categories": [
@@ -520,8 +520,119 @@
       "region": "SP",
       "slug": "antena-1-sao-paulo",
       "summary": "Ouça a Antena 1 de São Paulo online na Conexão FM: pop adulto contemporâneo com transmissão verificada."
+    },
+    "rb-daa0ac04-a9c4-4297-bcf1-778ccda6e4eb": {
+      "categories": [
+        "pop",
+        "jornalismo"
+      ],
+      "cityLabel": "Campinas (SP)",
+      "frequency": "94.3 FM",
+      "region": "SP",
+      "slug": "jovem-pan-94-3-campinas",
+      "summary": "Ouça a Jovem Pan 94.3 de Campinas online na Conexão FM: pop e jornalismo da região campineira, transmissão verificada.",
+      "displayName": "Jovem Pan 94.3 Campinas",
+      "paragraphs": [
+        "A Jovem Pan 94.3 é a afiliada campineira de uma das redes de rádio mais conhecidas do país, e o cadastro dela no catálogo aponta justamente para a página oficial da afiliada de Campinas. O perfil é o mesmo que consagrou a rede: música pop conhecida misturada com jornalismo e prestação de serviço ao longo do dia, uma combinação feita para acompanhar quem está no carro, no trabalho ou resolvendo a vida pela cidade e pela região metropolitana.",
+        "Para quem mora em Campinas e arredores, ouvir online resolve os pontos onde o sinal do FM falha — garagem de prédio, escritório fechado, fone no transporte — sem depender de estar dentro da área de cobertura. Para quem saiu da região a trabalho ou mudou de cidade, a transmissão pela internet mantém o vínculo com o dial de casa, incluindo o noticiário e os assuntos que fazem sentido para quem é de lá.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Jovem Pan Campinas no player, com stream testado e respondendo áudio na checagem de dezembro de 2026. Se o som demorar alguns segundos para começar, é o carregamento normal de uma transmissão ao vivo. Em escutas longas fora do Wi-Fi, vale acompanhar o consumo de dados móveis, como em qualquer rádio online."
+      ]
+    },
+    "rb-fd792bab-3d55-4396-9c5d-81e122eb5edd": {
+      "categories": [
+        "pop",
+        "jornalismo"
+      ],
+      "cityLabel": "Sorocaba (SP)",
+      "frequency": "91.1 FM",
+      "region": "SP",
+      "slug": "jovem-pan-91-1-sorocaba",
+      "summary": "Ouça a Jovem Pan 91.1 de Sorocaba online na Conexão FM: pop e jornalismo do interior paulista, transmissão verificada.",
+      "displayName": "Jovem Pan 91.1 Sorocaba",
+      "paragraphs": [
+        "A Jovem Pan 91.1 é a afiliada de Sorocaba, uma das cidades mais importantes do interior paulista, e o cadastro dela no catálogo leva à página oficial da afiliada sorocabana. Como nas outras emissoras da rede, a proposta mistura música pop de grande circulação com jornalismo e serviço, um formato pensado para o dia inteiro: manhã informada, tarde com música conhecida e companhia constante para quem trabalha ouvindo rádio.",
+        "Ouvir pela internet faz diferença para quem circula por Sorocaba e pelas cidades vizinhas da região, onde o sinal FM pode falhar em prédios, galpões e trechos de estrada. Também serve para o sorocabano que está fora — estudando, trabalhando em outra cidade ou viajando — e quer continuar ouvindo uma emissora com a cara e os assuntos da sua região, em vez de uma rádio genérica qualquer.",
+        "O player desta página abre a transmissão cadastrada da Jovem Pan Sorocaba, com stream testado e respondendo áudio na checagem de dezembro de 2026. Transmissão ao vivo pela internet pode levar alguns segundos para começar e, em rede móvel, consome dados como qualquer streaming de áudio; no Wi-Fi, é só apertar o play e deixar tocar. Se um dia o áudio falhar, tente de novo em alguns minutos antes de desistir da emissora."
+      ]
     }
   },
   "updatedAt": "2026-12-22",
-  "version": 1
+  "version": 1,
+  "collections": [
+    {
+      "slug": "radios-de-sao-paulo",
+      "title": "Rádios de São Paulo online",
+      "match": {
+        "cityLabel": "São Paulo (SP)"
+      },
+      "minStations": 4,
+      "summary": "Ouça rádios de São Paulo online na Conexão FM: notícias, pop, rock, sertanejo, MPB e flashback da capital, com transmissão verificada.",
+      "paragraphs": [
+        "São Paulo tem um dos dials mais disputados do Brasil, e esta página reúne as emissoras da capital que a Conexão FM já verificou e curou uma a uma. Tem rádio de notícias para acompanhar a cidade em tempo real, pop e rock para o dia a dia, sertanejo para quem gosta do gênero, MPB e flashback para escutas mais calmas. Em vez de uma lista infinita de nomes sem contexto, aqui cada rádio tem página própria explicando o perfil dela, para você escolher sabendo o que vai encontrar.",
+        "Ouvir online muda a relação com o FM paulistano: o sinal não depende mais de estar perto da antena nem de fugir dos pontos mortos entre prédios, túneis e garagens. Quem saiu de São Paulo também ganha — dá para matar a saudade do noticiário, do trânsito comentado e das emissoras que fizeram parte da rotina. Escolha uma rádio abaixo, aperte o play na página dela e deixe tocar; se enjoar, volte aqui e troque de estação em segundos."
+      ]
+    },
+    {
+      "slug": "radio-sertaneja-online",
+      "title": "Rádio sertaneja online",
+      "match": {
+        "categories": [
+          "sertanejo",
+          "sertanejo-raiz"
+        ]
+      },
+      "minStations": 4,
+      "summary": "Ouça rádio sertaneja online na Conexão FM: sertanejo universitário, modão e moda de viola, com transmissão verificada.",
+      "paragraphs": [
+        "O sertanejo é o gênero que mais toca no rádio brasileiro, mas nem toda emissora sertaneja é igual: tem a que vive dos sucessos do momento, a que mistura modão antigo com o novo e a que é raiz, só viola e história cantada. Esta página junta as rádios sertanejas que a Conexão FM verificou e curou, cada uma com página própria contando o perfil dela, para você não cair numa estação achando que é uma coisa e ouvindo outra.",
+        "É a trilha clássica de estrada, churrasco, obra, roça e fim de tarde — e ouvindo online ela vai junto para qualquer lugar, sem depender do sinal do FM da sua cidade. Se você gosta de acompanhar os lançamentos, comece pelas emissoras de sertanejo atual; se a sua praia é moda de viola e clássico antigo, vá direto nas rádios raiz da lista. Todas com transmissão testada, é só escolher e apertar o play."
+      ]
+    },
+    {
+      "slug": "radio-pop-online",
+      "title": "Rádio pop online",
+      "match": {
+        "categories": [
+          "pop"
+        ]
+      },
+      "minStations": 4,
+      "summary": "Ouça rádio pop online na Conexão FM: sucessos atuais e pop conhecido das emissoras de São Paulo, transmissão verificada.",
+      "paragraphs": [
+        "Rádio pop é a companhia mais fácil de acertar: sucessos que todo mundo conhece, ritmo para acompanhar o dia e pouca conversa entre uma música e outra. Nesta página estão as emissoras pop que a Conexão FM verificou e curou, incluindo nomes grandes do dial paulistano e afiliadas do interior. Cada uma tem página própria com o perfil da emissora, porque pop também tem variações — tem a mais jovem, a mais adulta, a que mistura jornalismo e a que é só música.",
+        "Para trabalhar, treinar, dirigir ou deixar tocando em casa, o pop online resolve sem montar playlist e sem repetir as mesmas faixas que o aplicativo já cansou de sugerir. Como a transmissão é ao vivo, você ouve junto com a cidade: lançamento, notícia rápida e aquela música que está em todo lugar. Escolha uma estação abaixo e aperte o play; trocar de rádio leva segundos se o clima não combinar com o momento."
+      ]
+    },
+    {
+      "slug": "radio-mpb-online",
+      "title": "Rádio MPB online",
+      "match": {
+        "categories": [
+          "mpb"
+        ]
+      },
+      "minStations": 4,
+      "summary": "Ouça rádio MPB online na Conexão FM: música popular brasileira, bossa e clássicos nacionais, transmissão verificada.",
+      "paragraphs": [
+        "Quem procura MPB no rádio quer outra relação com a música: letra que importa, arranjo cuidado e um repertório que atravessa décadas sem envelhecer. As emissoras desta página são as que a Conexão FM verificou e curou nesse perfil, da MPB clássica às rádios de música brasileira em geral, incluindo o brega que virou patrimônio afetivo do país. Cada rádio tem página própria explicando o que ela toca, para a escolha ser consciente e não no escuro.",
+        "É a escuta de fim de tarde, de café sem pressa, de trabalho que pede concentração e de quem cansou da gritaria do dial comercial. Ouvindo online, essas emissoras chegam a qualquer lugar do Brasil e do mundo, o que ajuda especialmente quem mora fora e sente falta de ouvir música brasileira de qualidade no rádio. Escolha uma abaixo, aperte o play e deixe a programação conduzir."
+      ]
+    },
+    {
+      "slug": "radio-de-noticias-online",
+      "title": "Rádio de notícias online",
+      "match": {
+        "categories": [
+          "notícias",
+          "jornalismo"
+        ]
+      },
+      "minStations": 4,
+      "summary": "Ouça rádio de notícias online na Conexão FM: jornalismo, esportes e serviço de São Paulo e do interior, transmissão verificada.",
+      "paragraphs": [
+        "Rádio de notícias é para quem quer saber o que está acontecendo sem ficar preso à tela: trânsito, política, economia, esporte e serviço, contados por quem vive a cidade. Esta página reúne as emissoras jornalísticas que a Conexão FM verificou e curou, das grandes redes da capital às afiliadas do interior paulista, cada uma com página própria explicando o perfil e a região que ela cobre. Assim você escolhe entre o noticiário nacional, o da capital ou o da sua região.",
+        "O formato combina com acordar cedo, dirigir informado e trabalhar com a informação de fundo, absorvendo o essencial sem esforço. Como o conteúdo é falado, a transmissão costuma consumir poucos dados móveis, o que ajuda quem ouve fora do Wi-Fi. Para quem está longe de São Paulo ou do interior, é também uma forma de continuar por dentro do que acontece em casa. Escolha uma emissora abaixo e aperte o play."
+      ]
+    }
+  ]
 }
