@@ -92,6 +92,37 @@ function makeSlug(value) {
     .replace(/^-|-$/g, "").slice(0, 70) || "radio";
 }
 
+function normalizeKey(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// Validação compartilhada de cadastro/importação: stream https (o player roda
+// em site https; http é bloqueado pelo navegador), nome, cidade e estado
+// obrigatórios e normalizados. Retorna {station} ou {error}.
+function validateStationInput(item) {
+  const name = String(item?.name || "").trim().replace(/\s+/g, " ").slice(0, 120);
+  const city = String(item?.city || "").trim().replace(/\s+/g, " ").slice(0, 100);
+  const state = String(item?.state || "").trim().replace(/\s+/g, " ").slice(0, 80);
+  const streamUrl = safePublicUrl(item?.stream_url);
+  if (name.length < 2) return { error: "name_required" };
+  if (!streamUrl) return { error: "invalid_stream_url" };
+  if (!streamUrl.startsWith("https://")) return { error: "stream_must_be_https" };
+  if (!city) return { error: "city_required" };
+  if (!state) return { error: "state_required" };
+  const tags = (Array.isArray(item?.tags) ? item.tags : String(item?.tags || "").split(","))
+    .map(value => normalizeKey(value).replace(/ /g, "-")).filter(Boolean).slice(0, 12);
+  return { station: {
+    name, city, state, stream_url: streamUrl,
+    website_url: item?.website_url ? safePublicUrl(item.website_url) : null,
+    logo_url: item?.logo_url ? safePublicUrl(item.logo_url) : null,
+    country_code: String(item?.country_code || "BR").slice(0, 2).toUpperCase(),
+    language: String(item?.language || "pt-BR").slice(0, 20),
+    frequency: String(item?.frequency || "").trim().slice(0, 20),
+    tags,
+    name_city_key: normalizeKey(name) + "|" + normalizeKey(city)
+  } };
+}
+
 async function readJson(request) {
   try { return await request.json(); } catch { return null; }
 }
@@ -107,7 +138,7 @@ async function testPublicStream(streamUrl) {
     const contentType = response.headers.get("content-type") || "";
     try { await response.body?.cancel(); } catch {}
     return {
-      ok: (response.status === 200 || response.status === 206) && !/text\/html|application\/json/i.test(contentType),
+      ok: (response.status === 200 || response.status === 206) && /^(audio\/|application\/(ogg|x-mpegurl|vnd\.apple\.mpegurl))/i.test(contentType),
       status: response.status,
       content_type: contentType,
       final_url: response.url
@@ -162,6 +193,7 @@ async function handleAdmin(request, env, url, origin) {
     const name = (url.searchParams.get("name") || "").trim().slice(0, 80);
     const country = (url.searchParams.get("country") || "BR").trim().toUpperCase().slice(0, 2);
     const tag = (url.searchParams.get("tag") || "").trim().slice(0, 50);
+    const state = (url.searchParams.get("state") || "").trim().slice(0, 80);
     const stations = [];
     const seenUrls = new Set();
     const seenSlugs = new Set();
@@ -181,6 +213,7 @@ async function handleAdmin(request, env, url, origin) {
       if (name) params.set("name", name);
       if (country) params.set("countrycode", country);
       if (tag) params.set("tag", tag);
+      if (state) params.set("state", state);
 
       const response = await fetch("https://all.api.radio-browser.info/json/stations/search?" + params.toString(), {
         headers: { "User-Agent": "RadioConexaoFM/1.0 (catalog importer)", "Accept": "application/json" },
@@ -195,7 +228,7 @@ async function handleAdmin(request, env, url, origin) {
       checked += directoryItems.length;
 
       const normalized = directoryItems.filter(item =>
-        item && Number(item.lastcheckok) === 1 && item.stationuuid && item.name && safePublicUrl(item.url_resolved || item.url)
+        item && Number(item.lastcheckok) === 1 && item.stationuuid && item.name && (safePublicUrl(item.url_resolved || item.url) || "").startsWith("https://")
       ).map(item => ({
         stationuuid: String(item.stationuuid),
         name: String(item.name).trim().slice(0, 120),
@@ -268,9 +301,9 @@ async function handleAdmin(request, env, url, origin) {
 
   if (request.method === "POST" && url.pathname === "/api/admin/stations") {
     const body = await readJson(request);
-    const name = String(body?.name || "").trim().slice(0, 120);
-    const streamUrl = safePublicUrl(body?.stream_url);
-    if (name.length < 2 || !streamUrl) return adminJson({ error: "name_and_valid_stream_required" }, 400, origin);
+    const validated = validateStationInput(body);
+    if (validated.error) return adminJson({ error: validated.error }, 400, origin);
+    const { name, stream_url: streamUrl } = validated.station;
     const streamTest = await testPublicStream(streamUrl);
     if (!streamTest.ok) return adminJson({ error: "stream_test_failed", test: streamTest }, 422, origin);
     const duplicate = await env.DB.prepare("SELECT id FROM stations WHERE lower(stream_url) = lower(?) LIMIT 1").bind(streamUrl).first();
@@ -281,9 +314,8 @@ async function handleAdmin(request, env, url, origin) {
     await env.DB.prepare(
       "INSERT INTO stations (slug, name, stream_url, website_url, logo_url, country_code, state, city, language, description, is_active, is_verified) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0)"
     ).bind(slug, name, streamUrl, websiteUrl, logoUrl,
-      String(body?.country_code || "BR").slice(0, 2).toUpperCase(),
-      String(body?.state || "").slice(0, 80), String(body?.city || "").slice(0, 100),
-      String(body?.language || "pt-BR").slice(0, 20), String(body?.description || "").slice(0, 500)
+      validated.station.country_code, validated.station.state, validated.station.city,
+      validated.station.language, String(body?.description || validated.station.frequency || "").slice(0, 500)
     ).run();
     const created = await env.DB.prepare("SELECT id, slug FROM stations WHERE slug = ?").bind(slug).first();
     const categorySlugs = Array.isArray(body?.category_slugs) ? [...new Set(body.category_slugs.map(value => String(value).slice(0, 80)))] : [];
@@ -301,34 +333,58 @@ async function handleAdmin(request, env, url, origin) {
     const body = await readJson(request);
     const input = Array.isArray(body?.stations) ? body.stations.slice(0, 100) : [];
     if (!input.length) return adminJson({ error: "no_stations_selected" }, 400, origin);
-    const clean = input.map(item => ({
-      slug: "rb-" + String(item?.stationuuid || "").toLowerCase().replace(/[^a-f0-9-]/g, "").slice(0, 40),
-      name: String(item?.name || "").trim().slice(0, 120),
-      stream_url: safePublicUrl(item?.stream_url),
-      website_url: item?.website_url ? safePublicUrl(item.website_url) : null,
-      logo_url: item?.logo_url ? safePublicUrl(item.logo_url) : null,
-      country_code: String(item?.country_code || "BR").slice(0, 2).toUpperCase(),
-      state: String(item?.state || "").slice(0, 80),
-      city: String(item?.city || "").slice(0, 100),
-      language: String(item?.language || "pt").slice(0, 20),
-      tags: Array.isArray(item?.tags) ? item.tags.slice(0, 12).map(value => String(value).toLowerCase().slice(0, 50)) : []
-    })).filter(item => item.slug.length > 8 && item.name.length >= 2 && item.stream_url);
-    if (!clean.length) return adminJson({ error: "no_valid_stations" }, 400, origin);
+    const rejected = [];
+    const clean = [];
+    const seenStreams = new Set();
+    const seenNameCity = new Set();
+    for (const item of input) {
+      const slug = "rb-" + String(item?.stationuuid || "").toLowerCase().replace(/[^a-f0-9-]/g, "").slice(0, 40);
+      const validated = validateStationInput(item);
+      if (slug.length <= 8) { rejected.push({ name: String(item?.name || ""), reason: "stationuuid_required" }); continue; }
+      if (validated.error) { rejected.push({ name: String(item?.name || ""), reason: validated.error }); continue; }
+      const station = { slug, ...validated.station };
+      if (seenStreams.has(station.stream_url.toLowerCase()) || seenNameCity.has(station.name_city_key)) {
+        rejected.push({ name: station.name, reason: "duplicate_in_batch" }); continue;
+      }
+      seenStreams.add(station.stream_url.toLowerCase());
+      seenNameCity.add(station.name_city_key);
+      clean.push(station);
+    }
+    if (!clean.length) return adminJson({ error: "no_valid_stations", rejected }, 400, origin);
     const placeholders = clean.map(() => "?").join(",");
     const existing = await env.DB.prepare("SELECT lower(stream_url) AS stream_url FROM stations WHERE lower(stream_url) IN (" + placeholders + ")")
       .bind(...clean.map(item => item.stream_url.toLowerCase())).all();
     const existingSlugs = await env.DB.prepare("SELECT slug FROM stations WHERE slug IN (" + clean.map(() => "?").join(",") + ")")
       .bind(...clean.map(item => item.slug)).all();
+    const existingNameCityRows = await env.DB.prepare("SELECT name, city FROM stations WHERE lower(city) IN (" + [...new Set(clean.map(item => item.city.toLowerCase()))].map(() => "?").join(",") + ")")
+      .bind(...new Set(clean.map(item => item.city.toLowerCase()))).all();
     const existingUrls = new Set((existing.results || []).map(item => item.stream_url));
     const slugSet = new Set((existingSlugs.results || []).map(item => item.slug));
-    const fresh = clean.filter(item => !existingUrls.has(item.stream_url.toLowerCase()) && !slugSet.has(item.slug));
-    if (!fresh.length) return adminJson({ ok: true, imported: 0, duplicates: clean.length, message: "Todas as rádios já estavam cadastradas." }, 200, origin);
+    const existingNameCity = new Set((existingNameCityRows.results || []).map(row => normalizeKey(row.name) + "|" + normalizeKey(row.city)));
+    const candidates = [];
+    for (const item of clean) {
+      if (existingUrls.has(item.stream_url.toLowerCase()) || slugSet.has(item.slug) || existingNameCity.has(item.name_city_key)) {
+        rejected.push({ name: item.name, reason: "already_registered" });
+      } else candidates.push(item);
+    }
+    // Teste real de stream antes de aceitar (concorrência limitada): a
+    // importação em lote antiga confiava só no lastcheckok do diretório.
+    const fresh = [];
+    for (let offset = 0; offset < candidates.length; offset += 5) {
+      const chunk = candidates.slice(offset, offset + 5);
+      const tests = await Promise.all(chunk.map(item => testPublicStream(item.stream_url)));
+      chunk.forEach((item, index) => {
+        if (tests[index].ok) fresh.push(item);
+        else rejected.push({ name: item.name, reason: "stream_test_failed", test: tests[index] });
+      });
+    }
+    if (!fresh.length) return adminJson({ ok: true, imported: 0, duplicates: rejected.filter(r => r.reason === "already_registered" || r.reason === "duplicate_in_batch").length, rejected, message: "Nenhuma rádio nova foi importada." }, 200, origin);
     // D1 allows at most 100 bound parameters per SQL statement.
     // Each station uses 10 values, so insert at most 10 stations per statement.
     for (let offset = 0; offset < fresh.length; offset += 10) {
       const chunk = fresh.slice(offset, offset + 10);
       const values = chunk.map(() => "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0)").join(",");
-      const bindings = chunk.flatMap(item => [item.slug, item.name, item.stream_url, item.website_url, item.logo_url, item.country_code, item.state, item.city, item.language, item.tags.join(", ")]);
+      const bindings = chunk.flatMap(item => [item.slug, item.name, item.stream_url, item.website_url, item.logo_url, item.country_code, item.state, item.city, item.language, [item.frequency, ...item.tags].filter(Boolean).join(", ")]);
       await env.DB.prepare("INSERT OR IGNORE INTO stations (slug, name, stream_url, website_url, logo_url, country_code, state, city, language, description, is_active, is_verified) VALUES " + values).bind(...bindings).run();
     }
     const slugs = fresh.map(item => item.slug);
@@ -356,7 +412,7 @@ async function handleAdmin(request, env, url, origin) {
       }
     }
     if (links.length) await env.DB.batch(links);
-    return adminJson({ ok: true, imported: inserted.results?.length || 0, duplicates: clean.length - (inserted.results?.length || 0), category_links: links.length }, 201, origin);
+    return adminJson({ ok: true, imported: inserted.results?.length || 0, duplicates: rejected.filter(r => r.reason === "already_registered" || r.reason === "duplicate_in_batch").length, rejected, category_links: links.length }, 201, origin);
   }
 
   const statusMatch = url.pathname.match(/^\/api\/admin\/stations\/(\d+)\/status$/);
