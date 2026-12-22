@@ -145,6 +145,100 @@ export function applyEditorial(stations, editorial) {
   return stations;
 }
 
+// Coleções cidade/gênero (data/editorial.json > collections): página
+// indexável só com rádios curadas suficientes e texto introdutório próprio.
+// Coleção fina interrompe a geração, igual à curadoria de estação.
+export function buildCollections(stations, editorial) {
+  const defs = Array.isArray(editorial?.collections) ? editorial.collections : [];
+  const curated = stations.filter(station => station.editorial);
+  const seen = new Set();
+  return defs.map(def => {
+    if (!SLUG_PATTERN.test(String(def?.slug || ""))) throw new Error("Slug de coleção inválido: " + def?.slug);
+    if (seen.has(def.slug)) throw new Error("Coleção duplicada: " + def.slug);
+    seen.add(def.slug);
+    const paragraphs = Array.isArray(def.paragraphs) ? def.paragraphs.map(t => String(t || "").trim()).filter(Boolean) : [];
+    if (paragraphs.length < 2 || wordCount(paragraphs.join(" ")) < 120) {
+      throw new Error("Texto introdutório curto demais para a coleção: " + def.slug);
+    }
+    const match = def.match || {};
+    const members = curated.filter(station => {
+      if (match.cityLabel) return station.editorial.cityLabel === match.cityLabel;
+      if (Array.isArray(match.categories) && match.categories.length) {
+        return (station.categories || []).some(category => match.categories.includes(category));
+      }
+      return false;
+    }).sort((a, b) => (a.editorial.displayName || a.name).localeCompare(b.editorial.displayName || b.name, "pt-BR"));
+    const min = Number(def.minStations) || 4;
+    if (members.length < min) {
+      throw new Error(`Coleção ${def.slug} tem ${members.length} rádios curadas, mínimo ${min}: página fina não entra.`);
+    }
+    const collection = { ...def, paragraphs, stations: members };
+    for (const station of members) {
+      station.collectionLinks = [...(station.collectionLinks || []), { slug: def.slug, title: def.title }];
+    }
+    return collection;
+  });
+}
+
+export function buildCollectionPage(collection, site = SITE) {
+  const canonical = `${site}/${collection.slug}/`;
+  const title = `${collection.title} | Conexão FM`;
+  const metaDescription = String(collection.summary || "").slice(0, 155);
+  const items = collection.stations.map(station => {
+    const name = station.editorial.displayName || station.name;
+    const meta = [station.editorial.cityLabel, station.editorial.frequency, (station.categories || []).join(", ")].filter(Boolean).join(" · ");
+    return `<li><a href="/radio/${escapeHtml(station.pageSlug)}/">${escapeHtml(name)}</a>${meta ? ` <span>${escapeHtml(meta)}</span>` : ""}${station.editorial.summary ? `<p>${escapeHtml(station.editorial.summary)}</p>` : ""}</li>`;
+  }).join("");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": collection.title,
+    ...(collection.summary ? { "description": collection.summary } : {}),
+    "url": canonical,
+    "numberOfItems": collection.stations.length,
+    "itemListElement": collection.stations.map((station, index) => ({
+      "@type": "ListItem", "position": index + 1,
+      "name": station.editorial.displayName || station.name,
+      "url": `${site}/radio/${station.pageSlug}/`
+    }))
+  };
+  const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17213A">
+<meta name="robots" content="index,follow">
+<title>${escapeHtml(title)}</title>
+<meta name="description" content="${escapeHtml(metaDescription)}">
+<link rel="canonical" href="${canonical}">
+<link rel="icon" type="image/svg+xml" href="/assets/radio.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Conexão FM">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${escapeHtml(metaDescription)}">
+<meta property="og:url" content="${canonical}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">${json}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#17213a;font:16px/1.6 system-ui,-apple-system,sans-serif}.wrap{width:min(760px,calc(100% - 28px));margin:28px auto 70px}.back{display:inline-block;padding:10px 14px;border:1px solid #17213a26;border-radius:12px;background:#fff;color:#17213a;text-decoration:none;font-weight:700}.card{margin-top:20px;padding:clamp(22px,5vw,40px);border:1px solid #17213a20;border-radius:22px;background:#fff;box-shadow:0 12px 36px #17213a0c}.brand{color:#e66b55;font-size:13px;font-weight:800;letter-spacing:.05em}h1{margin:14px 0 8px;font-size:clamp(26px,6vw,38px);line-height:1.2}.card>p{color:#344057}.stations{margin:22px 0 0;padding:0;list-style:none}.stations li{padding:14px 0;border-top:1px solid #17213a14}.stations a{font-weight:800;color:#17213a}.stations span{color:#59657c;font-size:13px}.stations p{margin:4px 0 0;color:#344057}.footer{margin-top:22px;text-align:center;color:#59657c;font-size:13px}.footer a{color:inherit}</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="/radios.html">← Explorar rádios</a>
+<article class="card">
+<div class="brand">CONEXÃO FM · A MÚSICA QUE CONECTA VOCÊ</div>
+<h1>${escapeHtml(collection.title)}</h1>
+${collection.paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join("\n")}
+<ul class="stations">${items}</ul>
+<p class="source">Lista montada só com rádios de transmissão verificada e página curada na Conexão FM. A disponibilidade do áudio pode mudar; se uma emissora falhar, tente outra da lista ou volte em alguns minutos.</p>
+</article>
+<footer class="footer">Conexão FM — A música que conecta você · <a href="/privacidade.html">Privacidade</a> · <a href="/contato.html">Contato</a></footer>
+</main>
+</body>
+</html>`;
+}
+
 export function buildRedirects(stations) {
   const lines = [
     "# Gerado por scripts/generate-radio-pages.mjs — não editar na mão.",
@@ -402,7 +496,9 @@ export function buildStationPage(station, site = SITE) {
     : '<div class="logo-placeholder" aria-hidden="true">♫</div>';
   const editorialMarkup = editorial ? `<section class="about editorial" aria-labelledby="about-title"><h2 id="about-title">Ouvir ${escapeHtml(name)} online</h2>${editorial.paragraphs.map(text => `<p>${escapeHtml(text)}</p>`).join("")}<p class="source">Texto de curadoria da Conexão FM a partir dos dados do catálogo (nome, localidade, estilos e transmissão verificada). A disponibilidade do áudio pode mudar; se o player falhar, tente de novo em alguns minutos ou consulte o site da emissora.</p></section>` : "";
   const related = Array.isArray(station.relatedStations) ? station.relatedStations : [];
-  const relatedMarkup = editorial && related.length ? `<nav class="related" aria-labelledby="related-title"><h2 id="related-title">Outras rádios de São Paulo para conhecer</h2><ul>${related.map(item => `<li><a href="/radio/${escapeHtml(item.pageSlug)}/">${escapeHtml(item.name)}</a>${item.cityLabel ? ` <span>${escapeHtml(item.cityLabel)}</span>` : ""}</li>`).join("")}</ul><p>Quer entender como o catálogo é montado e verificado? Leia <a href="/catalogo-radio-online.html">como funciona o catálogo de rádios</a> e o <a href="/guia-radio-online.html">guia para ouvir rádio online</a>.</p></nav>` : "";
+  const collectionLinks = Array.isArray(station.collectionLinks) ? station.collectionLinks : [];
+  const collectionsMarkup = editorial && collectionLinks.length ? `<nav class="related" aria-label="Coleções"><h2>Veja também</h2><ul>${collectionLinks.map(item => `<li><a href="/${escapeHtml(item.slug)}/">${escapeHtml(item.title)}</a></li>`).join("")}</ul></nav>` : "";
+  const relatedMarkup = editorial && related.length ? `<nav class="related" aria-labelledby="related-title"><h2 id="related-title">Outras rádios para conhecer</h2><ul>${related.map(item => `<li><a href="/radio/${escapeHtml(item.pageSlug)}/">${escapeHtml(item.name)}</a>${item.cityLabel ? ` <span>${escapeHtml(item.cityLabel)}</span>` : ""}</li>`).join("")}</ul><p>Quer entender como o catálogo é montado e verificado? Leia <a href="/catalogo-radio-online.html">como funciona o catálogo de rádios</a> e o <a href="/guia-radio-online.html">guia para ouvir rádio online</a>.</p></nav>` : "";
 
   return `<!doctype html>
 <html lang="pt-BR">
@@ -438,7 +534,7 @@ ${logoMarkup}
 <button class="listen" type="button" data-open-station-player data-station-id="${escapeHtml("db-" + slug)}">▶ Ouvir rádio</button>
 <p class="location">${escapeHtml(location || "Rádio online")}</p>
 ${tags ? `<ul class="tags" aria-label="Estilos musicais">${tags}</ul>` : ""}
-${editorialMarkup || (pageDescription ? '<section class="about" aria-labelledby="about-title"><h2 id="about-title">Informações da emissora</h2><p class="description">' + escapeHtml(pageDescription) + '</p>' + (enrichment.source_url ? '<p class="source">Descrição consultada no <a href="' + escapeHtml(enrichment.source_url) + '" rel="nofollow noopener noreferrer" target="_blank">' + escapeHtml(enrichment.source_name || "site oficial da emissora") + '</a>.</p>' : '') + '</section>' : catalogDescription ? '<section class="about" aria-labelledby="catalog-title"><h2 id="catalog-title">Descrição cadastrada no catálogo</h2><p class="description">' + escapeHtml(catalogDescription) + '</p><p class="source">Esta descrição foi enviada ao diretório e não foi confirmada pela emissora.</p></section>' : '<p class="description">Esta página reúne os dados disponíveis no catálogo para identificar a emissora e facilitar o acesso à transmissão online. As informações e a disponibilidade do áudio podem mudar; consulte também o site oficial, quando informado.</p>')}${factsMarkup}${relatedMarkup ? "\n" + relatedMarkup : ""}
+${editorialMarkup || (pageDescription ? '<section class="about" aria-labelledby="about-title"><h2 id="about-title">Informações da emissora</h2><p class="description">' + escapeHtml(pageDescription) + '</p>' + (enrichment.source_url ? '<p class="source">Descrição consultada no <a href="' + escapeHtml(enrichment.source_url) + '" rel="nofollow noopener noreferrer" target="_blank">' + escapeHtml(enrichment.source_name || "site oficial da emissora") + '</a>.</p>' : '') + '</section>' : catalogDescription ? '<section class="about" aria-labelledby="catalog-title"><h2 id="catalog-title">Descrição cadastrada no catálogo</h2><p class="description">' + escapeHtml(catalogDescription) + '</p><p class="source">Esta descrição foi enviada ao diretório e não foi confirmada pela emissora.</p></section>' : '<p class="description">Esta página reúne os dados disponíveis no catálogo para identificar a emissora e facilitar o acesso à transmissão online. As informações e a disponibilidade do áudio podem mudar; consulte também o site oficial, quando informado.</p>')}${factsMarkup}${collectionsMarkup ? "\n" + collectionsMarkup : ""}${relatedMarkup ? "\n" + relatedMarkup : ""}
 ${website ? `<a class="website" href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer">Visitar o site da emissora ↗</a>` : ""}
 </article>
 <footer class="footer">Conexão FM — A música que conecta você · <a href="/privacidade.html">Privacidade</a> · <a href="/contato.html">Contato</a></footer>
@@ -473,17 +569,22 @@ ${website ? `<a class="website" href="${escapeHtml(website)}" target="_blank" re
 </html>`;
 }
 
-export function buildSitemap(existingXml, stations, site = SITE) {
+export function buildSitemap(existingXml, stations, site = SITE, collections = []) {
   const base = existingXml.match(/<url>[\s\S]*?<\/url>/g) || [];
   // Páginas institucionais são mantidas, com a origem reescrita para a base
-  // atual: é o que permite trocar de domínio só mudando SITE_URL.
+  // atual: é o que permite trocar de domínio só mudando SITE_URL. URLs de
+  // rádios e coleções são regeneradas, então saem da base para não duplicar.
+  const collectionPaths = collections.map(collection => `/${collection.slug}/`);
   const kept = base
-    .filter(entry => !entry.includes("/radio/"))
+    .filter(entry => !entry.includes("/radio/") && !collectionPaths.some(path => entry.includes(path)))
     .map(entry => entry.replace(/(<loc>)https?:\/\/[^/<]+/, `$1${site}`));
   const stationUrls = stations.filter(isIndexableStationPage).map(station =>
     `  <url><loc>${site}/radio/${station.pageSlug || station.slug}/</loc></url>`
   );
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...kept, ...stationUrls].join("\n")}\n</urlset>\n`;
+  const collectionUrls = collections.map(collection =>
+    `  <url><loc>${site}/${collection.slug}/</loc></url>`
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...kept, ...collectionUrls, ...stationUrls].join("\n")}\n</urlset>\n`;
 }
 
 export async function fetchAllStations(fetchImpl = fetch) {
@@ -524,11 +625,12 @@ export async function generate() {
   const editorial = await loadEditorial();
   // Valida a curadoria antes de apagar qualquer página existente.
   applyEditorial(catalogStations, editorial);
+  const collections = buildCollections(catalogStations, editorial);
   const stations = await enrichStations(catalogStations);
   const enrichedCount = stations.filter(station => station.enrichment).length;
   const curatedCount = stations.filter(station => station.editorial).length;
   console.log(`Informações adicionais encontradas em ${enrichedCount} de ${stations.length} rádios.`);
-  console.log(`Páginas curadas indexáveis: ${curatedCount}. Base do site: ${SITE}`);
+  console.log(`Páginas curadas indexáveis: ${curatedCount}. Coleções cidade/gênero: ${collections.length}. Base do site: ${SITE}`);
 
   await mkdir(OUTPUT, { recursive: true });
   for (const entry of await readdir(OUTPUT, { withFileTypes: true })) {
@@ -540,9 +642,14 @@ export async function generate() {
     await writeFile(path.join(dir, "index.html"), buildStationPage(station), "utf8");
   }
 
+  for (const collection of collections) {
+    const dir = path.join(ROOT, collection.slug);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, "index.html"), buildCollectionPage(collection), "utf8");
+  }
   const sitemapPath = path.join(ROOT, "sitemap.xml");
   const current = await readFile(sitemapPath, "utf8");
-  await writeFile(sitemapPath, buildSitemap(current, stations), "utf8");
+  await writeFile(sitemapPath, buildSitemap(current, stations, SITE, collections), "utf8");
   await writeFile(path.join(ROOT, "_redirects"), buildRedirects(stations), "utf8");
   await writeFile(path.join(ROOT, "robots.txt"), buildRobots(), "utf8");
   return stations.length;
