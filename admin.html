@@ -46,10 +46,11 @@
     </div>
     <section class="panel">
       <h2>Buscar rádios automaticamente</h2>
-      <p class="hint">Pesquisa no diretório Radio Browser. A busca pula rádios já cadastradas e analisa até 5 lotes de 100 por vez; use Testar áudio para conferir a transmissão.</p>
+      <p class="hint">Pesquisa no diretório Radio Browser. A busca pula rádios já cadastradas e analisa até 5 lotes de 100 por vez; só mostra stream https; a importação testa o áudio de cada rádio e recusa duplicada (stream ou nome+cidade) e sem cidade/estado, com o motivo na tela.</p>
       <form id="discover-form">
         <div class="row">
           <div><label for="country">País (código)</label><input id="country" value="BR" maxlength="2"></div>
+          <div><label for="state-filter">Estado</label><input id="state-filter" placeholder="São Paulo"></div>
           <div><label for="tag">Estilo / categoria</label><input id="tag" placeholder="sertanejo, gospel, rock..."></div>
           <div><label for="search-name">Nome (opcional)</label><input id="search-name" placeholder="Nome da rádio"></div>
           <div class="fit" style="align-self:end"><button type="submit">Buscar rádios</button></div><div class="fit" style="align-self:end"><button id="next-page" type="button" class="secondary" disabled>Continuar busca</button></div>
@@ -141,7 +142,7 @@
   async function discover(reset = false) {
     if (reset) { candidates = []; discoverOffset = 0; $("candidates").replaceChildren(); }
     hide("discover-message");
-    const params = new URLSearchParams({country:$("country").value.trim() || "BR", tag:$("tag").value.trim(), name:$("search-name").value.trim(), limit:"100", offset:String(discoverOffset)});
+    const params = new URLSearchParams({country:$("country").value.trim() || "BR", tag:$("tag").value.trim(),state:$("state-filter").value.trim(), name:$("search-name").value.trim(), limit:"100", offset:String(discoverOffset)});
     try {
       const data = await api("/api/admin/discover?" + params);
       const known = new Set(candidates.map(item => item.stationuuid));
@@ -193,7 +194,8 @@
       const processed=new Set(selected.map(item=>item.stationuuid));
       candidates=candidates.filter(item=>!processed.has(item.stationuuid));
       renderCandidates();
-      show("discover-message",result.imported+" rádios importadas; "+result.duplicates+" duplicadas ignoradas; "+result.category_links+" categorias vinculadas. "+candidates.length+" ainda na lista.", "ok");
+      const recusadas=(result.rejected||[]).map(r=>r.name+": "+r.reason).join("\n");
+      show("discover-message",result.imported+" rádios importadas; "+result.duplicates+" duplicadas ignoradas; "+result.category_links+" categorias vinculadas. "+candidates.length+" ainda na lista."+(recusadas?"\nRecusadas:\n"+recusadas:""), "ok");
       await connect();
     }catch(err){show("discover-message","Falha na importação: "+err.message,"error");}
     finally{$("import-selected").textContent="Importar selecionadas";updateSelected();}
