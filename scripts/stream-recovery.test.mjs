@@ -226,3 +226,20 @@ test("nudge (voltar à página/rede) retoma só se o usuário queria ouvir", asy
   await flush();
   assert.equal(audio.playCalls, playsAfterResume);
 });
+
+test("troca de estação: setSource com URL nova reconecta nela, não toca a antiga", async () => {
+  const { audio, recovery } = setup();
+  recovery.setSource("https://stream.example/radio-a");
+  recovery.userPlay();
+  await flush();
+  audio.emit("playing");
+  assert.equal(audio.src, "https://stream.example/radio-a");
+  const loadsBefore = audio.loadCalls;
+
+  // Usuário escolhe outra rádio: UI muda e chama setSource + userPlay.
+  recovery.setSource("https://stream.example/radio-b");
+  recovery.userPlay();
+  await flush();
+  assert.equal(audio.src, "https://stream.example/radio-b");
+  assert.ok(audio.loadCalls > loadsBefore, "troca precisa de load() na fonte nova");
+});
