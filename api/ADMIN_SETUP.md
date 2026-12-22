@@ -44,3 +44,19 @@ Todas exigem `Authorization: Bearer <ADMIN_TOKEN>`:
 - `POST /api/admin/stations/:id/status`
 
 O Worker não armazena o token no D1. Respostas administrativas usam `Cache-Control: no-store`.
+
+## Importação validada e lote do interior de SP (2026-12-22)
+
+- Busca (`discover`) aceita filtro `state` e só retorna stream https.
+- Importação em lote e cadastro manual exigem nome, cidade, estado e stream
+  https; a importação testa o áudio de cada rádio antes de aceitar, recusa
+  duplicada por stream ou nome+cidade e devolve `rejected` com o motivo de
+  cada recusada (o painel mostra na tela).
+- Lote pronto (39 rádios do interior de SP, streams testados em 2026-12-22):
+  `api/import-batches/pendentes/10-interior-sp-2026-12-22.json` (+ `.sql`
+  gerado por `node scripts/import-stations.mjs <lote.json> --sql <saida.sql>`).
+- Para aplicar em produção (só após aprovação): executar o `.sql` uma vez no
+  D1 `radio-conexao-db` (console do Cloudflare ou
+  `wrangler d1 execute radio-conexao-db --remote --file=api/import-batches/pendentes/10-interior-sp-2026-12-22.sql`).
+  É `INSERT OR IGNORE`: repetir não duplica. As rádios entram ativas e não
+  verificadas editorialmente; curadoria/SEO é etapa separada.
