@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildStationPage, buildSitemap, escapeHtml, enrichStation, enrichStations, isUsefulStationDescription, isIndexableStationPage } from "./generate-radio-pages.mjs";
+import { applyEditorial, buildRedirects, buildRobots, buildStationPage, buildSitemap, escapeHtml, enrichStation, enrichStations, isUsefulStationDescription, isIndexableStationPage, siteBaseUrl } from "./generate-radio-pages.mjs";
 
 const station = {
   slug: "radio-teste",
@@ -191,4 +191,65 @@ test("páginas sem descrição oficial substancial ficam fora do sitemap", () =>
   const thin = { ...station, enrichment: { description: "Rádio local com música.", source_url: "https://radio.example/" }};
   const xml = buildSitemap(current, [thin]);
   assert.doesNotMatch(xml, /\/radio\/radio-teste\//);
+});
+
+const editorialEntry = {
+  slug: "radio-teste-campinas",
+  cityLabel: "Campinas (SP)",
+  region: "SP",
+  frequency: "98.7 FM",
+  categories: ["pop"],
+  summary: "Ouça a Rádio Teste de Campinas online na Conexão FM.",
+  paragraphs: [
+    "A Rádio Teste é a emissora de Campinas para quem quer pop conhecido acompanhando o dia, seja no trabalho, no carro ou em casa. O catálogo registra a cidade e o estilo, e essa combinação simples é justamente o que torna a escuta fácil: você aperta o play sabendo o clima que vai encontrar, sem precisar montar playlist nem trocar de estação a cada hora para fugir de um gênero que não combina com o momento.",
+    "Para quem mora na região de Campinas, ouvir online também resolve os pontos onde o sinal FM falha, como garagens, prédios e o transporte com fone de ouvido. Para quem saiu da cidade, a transmissão pela internet mantém o vínculo com uma emissora conhecida do dial local. É uma companhia leve para tarefas do dia a dia, estudo com música de fundo e deslocamentos pela cidade e pela região metropolitana.",
+    "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Rádio Teste no player, com stream verificado na checagem mais recente do catálogo. Se o áudio demorar alguns segundos para começar, é o carregamento normal de uma transmissão ao vivo pela internet. Em rede móvel, vale preferir o Wi-Fi em escutas longas para economizar a franquia de dados do celular."
+  ]
+};
+
+test("página curada é indexável, usa slug legível e texto próprio sem descrição raspada", () => {
+  const stations = applyEditorial([
+    { ...station, slug: "rb-12345678-1234-1234-1234-123456789abc", enrichment: { description: "Descrição oficial raspada que não deve aparecer na página curada de forma alguma.", source_url: "https://radio.example/" } },
+    { ...station, slug: "outra-radio", name: "Outra Rádio" }
+  ], { stations: { "rb-12345678-1234-1234-1234-123456789abc": editorialEntry, "outra-radio": { ...editorialEntry, slug: "outra-radio-campinas" } } });
+  const curated = stations[0];
+  assert.equal(isIndexableStationPage(curated), true);
+  const html = buildStationPage(curated);
+  assert.match(html, /name="robots" content="index,follow"/);
+  assert.match(html, /rel="canonical" href="https:\/\/radio-conexao-fm\.pages\.dev\/radio\/radio-teste-campinas\/"/);
+  assert.match(html, /data-station-id="db-rb-12345678-1234-1234-1234-123456789abc"/);
+  assert.match(html, /Ouvir Rádio &lt;Teste&gt; &amp; Cia online/);
+  assert.match(html, /Campinas \(SP\)/);
+  assert.match(html, /98\.7 FM/);
+  assert.match(html, /href="\/radio\/outra-radio-campinas\/"/);
+  assert.doesNotMatch(html, /Descrição oficial raspada/);
+  const xml = buildSitemap("<urlset><url><loc>https://radio-conexao-fm.pages.dev/</loc></url></urlset>", stations);
+  assert.match(xml, /\/radio\/radio-teste-campinas\//);
+  assert.doesNotMatch(xml, /rb-12345678/);
+  const redirects = buildRedirects(stations);
+  assert.match(redirects, /\/radio\/rb-12345678-1234-1234-1234-123456789abc\/ \/radio\/radio-teste-campinas\/ 301/);
+});
+
+test("curadoria inválida interrompe a geração em vez de indexar página fina", () => {
+  assert.throws(
+    () => applyEditorial([{ ...station }], { stations: { "radio-teste": { slug: "x", paragraphs: ["curto"] } } }),
+    /Texto curado curto demais/
+  );
+  assert.throws(
+    () => applyEditorial([{ ...station }], { stations: { "nao-existe": editorialEntry } }),
+    /fora do catálogo/
+  );
+});
+
+test("base do site é configurável por SITE_URL e reescreve sitemap e robots", () => {
+  assert.equal(siteBaseUrl({}), "https://radio-conexao-fm.pages.dev");
+  assert.equal(siteBaseUrl({ SITE_URL: "https://conexaofm.example.com/" }), "https://conexaofm.example.com");
+  assert.throws(() => siteBaseUrl({ SITE_URL: "http://conexaofm.example.com" }), /https/);
+  const xml = buildSitemap(
+    "<urlset><url><loc>https://radio-conexao-fm.pages.dev/sobre.html</loc></url></urlset>",
+    [],
+    "https://conexaofm.example.com"
+  );
+  assert.match(xml, /https:\/\/conexaofm\.example\.com\/sobre\.html/);
+  assert.match(buildRobots("https://conexaofm.example.com"), /Sitemap: https:\/\/conexaofm\.example\.com\/sitemap\.xml/);
 });
