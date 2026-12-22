@@ -275,7 +275,10 @@
         connecting = false;
         gaveUp = false;
         wasPlaying = false;
-        deadStream = false;
+        // Troca de estação: o <audio> ainda aponta para a rádio anterior.
+        // Marcar como morto força o userPlay() a reconectar na fonte nova,
+        // em vez de dar play() no stream antigo (ícone mudava, som não).
+        deadStream = Boolean(streamUrl && audio.src && audio.src !== streamUrl);
         clearRetry(); clearStall(); clearStable();
       },
       getSource: function () { return streamUrl; },
@@ -310,7 +313,10 @@
         intent = "paused";
         recovering = false;
         wasPlaying = false;
-        deadStream = false;
+        // Troca de estação: o <audio> ainda aponta para a rádio anterior.
+        // Marcar como morto força o userPlay() a reconectar na fonte nova,
+        // em vez de dar play() no stream antigo (ícone mudava, som não).
+        deadStream = Boolean(streamUrl && audio.src && audio.src !== streamUrl);
         clearRetry(); clearStall(); clearStable();
       },
       // Voltar à página / rede de volta: retomar se o usuário queria ouvir.
