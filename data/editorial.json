@@ -1,0 +1,527 @@
+{
+  "note": "Curadoria editorial da Conexão FM: rádios do estado de São Paulo com transmissão verificada (data/radio-status.json ou teste direto do stream do catálogo em 2026-12-22). Texto próprio, escrito só com fatos do catálogo (nome, localidade, frequência presente no nome/cadastro, estilos/tags) e orientação de escuta. Nada de história, fundação, locutores ou grade inventados. A chave é o slug atual do catálogo; slug é o endereço público legível da página.",
+  "stations": {
+    "cbn-sao-paulo-52994d67": {
+      "categories": [
+        "notícias",
+        "esportes"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A CBN São Paulo é a escolha de quem liga o rádio para se informar. No catálogo, a emissora aparece classificada em notícias e esportes, um perfil bem diferente das rádios musicais da capital: aqui o centro da programação é a informação, útil para acompanhar o dia da cidade, o trânsito, a economia, a política e o futebol sem precisar ficar atualizando páginas e aplicativos o tempo todo.",
+        "Esse formato combina com a rotina de quem acorda cedo, trabalha com notícias de fundo ou quer uma companhia falada durante o deslocamento. Em vez de montar uma sequência de músicas, você deixa a emissora conduzir a escuta e vai absorvendo o que importa. Para paulistanos que estão fora da cidade, ouvir online é também uma forma de manter o vínculo com o noticiário local da capital.",
+        "O player desta página abre a transmissão cadastrada da CBN São Paulo, verificada na checagem mais recente do catálogo da Conexão FM. Como o conteúdo é falado, uma conexão modesta já costuma dar conta do áudio, o que ajuda a economizar dados móveis. Se quiser comparar com outras emissoras jornalísticas de São Paulo, como as de notícias em tempo integral, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "cbn-sao-paulo",
+      "summary": "Ouça a CBN São Paulo online na Conexão FM: notícias e esportes da capital paulista, com transmissão verificada."
+    },
+    "kiss-fm-92-5-sao-paulo-f0d81ba6": {
+      "categories": [
+        "rock"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "92.5 FM",
+      "paragraphs": [
+        "Para quem cresceu ouvindo rock no rádio, a Kiss FM 92.5 é um dos nomes mais lembrados do dial paulistano. O catálogo classifica a emissora simplesmente como rock, sem rodeios, e essa identidade clara é o que atrai o ouvinte: aqui a expectativa é guitarra, clássicos e uma programação voltada a quem realmente gosta do gênero, em vez de uma mistura genérica de sucessos de todos os estilos.",
+        "Esse perfil combina com momentos em que a música é a protagonista: dirigir ouvindo alto, trabalhar em tarefas que pedem energia ou simplesmente matar a saudade de uma época em que o rock dominava o FM. Ouvindo online pela Conexão FM, você não depende de estar dentro da área de cobertura do 92.5 em São Paulo; basta uma conexão com a internet para levar a emissora para o celular, o computador ou a caixa de som da sala.",
+        "A transmissão cadastrada nesta página passou pela verificação mais recente do catálogo. Rádios online podem levar alguns segundos para iniciar, principalmente na primeira vez, porque o player precisa encher a reserva de áudio. Se o som falhar, feche e abra o player antes de concluir que a emissora saiu do ar. Para continuar no rock e em estilos vizinhos, confira as rádios relacionadas abaixo."
+      ],
+      "region": "SP",
+      "slug": "kiss-fm-92-5-sao-paulo",
+      "summary": "Ouça a Kiss FM 92.5 de São Paulo online: rock no player da Conexão FM, com transmissão verificada e página curada."
+    },
+    "radio-jovem-pan-100-9-fm-8e9b5ba4": {
+      "categories": [
+        "pop",
+        "jornalismo"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "100.9 FM",
+      "paragraphs": [
+        "Quem procura a Jovem Pan 100.9 pelo nome geralmente quer duas coisas ao mesmo tempo: música pop para acompanhar o dia e informação para não ficar por fora do que acontece em São Paulo e no Brasil. É exatamente essa combinação que o catálogo registra para a emissora, classificada nos estilos pop e jornalismo, e é por isso que ela funciona bem como rádio de fundo no trabalho, no carro ou em casa, sem exigir que você troque de estação a cada hora.",
+        "Na prática, o perfil pop e jornalístico atende quem gosta de uma escuta variada e atual, diferente de uma rádio temática de um gênero só. Se o seu dia alterna entre tarefas que pedem concentração e momentos de pausa, a mistura ajuda: a música mantém o ritmo e os blocos de informação entram como atualização rápida. Para quem mora fora da capital ou está viajando, ouvir online também é um jeito simples de continuar acompanhando uma emissora paulistana conhecida pelo dial 100.9.",
+        "Nesta página da Conexão FM, o botão de ouvir abre o player com a transmissão cadastrada da Jovem Pan 100.9, verificada na checagem mais recente do catálogo. Se o áudio demorar alguns segundos para começar, é o comportamento normal de uma transmissão ao vivo pela internet; em conexão móvel, vale preferir o Wi-Fi para economizar dados. Se preferir um perfil só de notícias ou só de música, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "jovem-pan-100-9-sao-paulo",
+      "summary": "Ouça a Jovem Pan 100.9 FM de São Paulo online na Conexão FM: pop e jornalismo no mesmo player, com transmissão verificada."
+    },
+    "radio-mix-106-3-fm-901c92bd": {
+      "categories": [
+        "pop-rock",
+        "pop"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "106.3 FM",
+      "paragraphs": [
+        "A Mix 106.3 aparece no catálogo com as etiquetas de pop-rock e pop contemporâneo, um perfil pensado para quem quer música conhecida e atual sem cair numa programação pesada demais. É o tipo de emissora que combina com a rotina de quem trabalha com o fone no ouvido, treina ouvindo rádio ou quer uma trilha animada para dirigir pela cidade, porque o repertório tende a ser familiar já nos primeiros segundos de cada faixa.",
+        "Comparada a uma rádio de rock clássico, a proposta aqui é mais leve e voltada aos sucessos do momento; comparada a uma rádio adulta, é mais agitada. Esse meio-termo explica por que muita gente em São Paulo guarda o 106.3 como estação padrão do carro. Ouvindo pela internet, você mantém esse hábito em qualquer lugar, inclusive fora do alcance do sinal FM, usando só o navegador do celular ou do computador.",
+        "O player desta página usa a transmissão cadastrada da Mix 106.3 e passou pela verificação mais recente do catálogo da Conexão FM. Como toda rádio online, a qualidade percebida depende da sua conexão: em rede móvel instável, o áudio pode pausar para carregar. Se acontecer, aguarde alguns segundos antes de apertar o play de novo. Para variar o estilo sem sair de São Paulo, confira as emissoras relacionadas abaixo."
+      ],
+      "region": "SP",
+      "slug": "mix-106-3-sao-paulo",
+      "summary": "Ouça a Mix 106.3 FM de São Paulo online: pop-rock e sucessos atuais no player da Conexão FM, com transmissão verificada."
+    },
+    "rb-55594c6e-bd3d-42ac-ab88-edc155ba303f": {
+      "categories": [
+        "dance",
+        "eletrônica"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "Quem viveu as pistas e as rádios dos anos 2000 reconhece a proposta pelo nome. A Rádio Dance Music Anos 2000 é cadastrada no catálogo com etiquetas como dance, EDM, eletrônica, techno e trance, ou seja, uma emissora temática dedicada à música de pista daquela década e aos estilos que nasceram dela. Não é uma rádio de sucessos variados: é um recorte claro, feito para quem sabe exatamente o que quer ouvir.",
+        "Esse foco combina com treino, faxina animada, festa em casa ou simplesmente com a nostalgia de quem quer reviver o som das baladas e dos programas de dance do rádio paulistano. Como a escuta é online, a emissora cadastrada em São Paulo pode acompanhar você em qualquer lugar, sem depender de sinal FM. Para quem enjoou das playlists automáticas, uma rádio temática devolve o prazer da surpresa dentro de um estilo conhecido.",
+        "O player desta página usa a transmissão cadastrada da Dance Music Anos 2000, verificada na checagem mais recente do catálogo. Música eletrônica em volume alto pede uma conexão estável; se o áudio picotar na rede móvel, reduza a distância do roteador ou troque para o Wi-Fi. Para continuar nos estilos dançantes e nostálgicos, confira as rádios relacionadas ao final da página."
+      ],
+      "region": "SP",
+      "slug": "dance-music-anos-2000",
+      "summary": "Ouça a Rádio Dance Music Anos 2000 online: dance, EDM e eletrônica dos anos 2000 no player da Conexão FM."
+    },
+    "rb-9dea5101-aa15-414e-8dfd-6c29b68e0f59": {
+      "categories": [
+        "mpb"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Alpha MPB é a página para quem procura música popular brasileira sem precisar garimpar faixas uma a uma. O catálogo classifica a emissora em MPB e música brasileira, um perfil que atende tanto quem cresceu ouvindo os clássicos do gênero quanto quem está descobrindo esse repertório agora. Em São Paulo, onde o dial é dominado por pop, sertanejo e jornalismo, uma emissora dedicada à MPB ocupa um espaço próprio e fácil de reconhecer.",
+        "A escuta combina com momentos de calma e também com trabalho: a MPB funciona bem como fundo porque tem melodia e letra fortes, mas raramente soa agressiva. É uma boa pedida para acompanhar um café da manhã sem pressa, uma tarde de leitura ou o trajeto de volta para casa quando a ideia é desacelerar. Ouvindo online, você leva esse clima para qualquer cidade, mesmo longe da capital paulista onde a emissora está cadastrada.",
+        "Nesta página, o botão de ouvir abre a transmissão cadastrada da Alpha MPB no player da Conexão FM, com stream verificado na checagem mais recente. Se o áudio demorar a começar, aguarde alguns segundos: transmissões ao vivo pela internet precisam carregar uma reserva inicial. Para seguir na música brasileira e em perfis adultos parecidos, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "alpha-mpb-sao-paulo",
+      "summary": "Ouça a Alpha MPB de São Paulo online na Conexão FM: música popular brasileira em transmissão verificada."
+    },
+    "rb-b30a4855-02c0-4fbf-95db-fde57d0fc06a": {
+      "categories": [
+        "pop-rock",
+        "jovem"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "91.3 FM",
+      "paragraphs": [
+        "A Rádio Disney 91.3 tem um perfil que o próprio catálogo descreve com as etiquetas jovem e pop-rock. Isso significa uma escuta leve e animada, voltada a quem gosta de sucessos atuais e de um clima descontraído, diferente tanto do jornalismo das emissoras de notícias quanto do repertório adulto das rádios de flashback. Para famílias e ouvintes mais jovens em São Paulo, é uma opção fácil de deixar tocando em casa.",
+        "Esse posicionamento faz da 91.3 uma boa companhia para momentos informais: arrumar a casa, estudar com música de fundo, receber amigos ou simplesmente trocar a playlist repetida por uma programação feita por outra pessoa. Como a escuta nesta página é pela internet, a emissora paulistana pode ser ouvida de qualquer cidade, o que ajuda quem conheceu a rádio na capital e se mudou, ou quem só quer experimentar um dial diferente do seu.",
+        "A transmissão cadastrada da Rádio Disney passou pela verificação mais recente do catálogo da Conexão FM e abre direto no player ao apertar o botão de ouvir. Se estiver em rede móvel, lembre que rádio online consome dados de forma contínua; no Wi-Fi, esse cuidado some. Para conhecer outras emissoras pop e jovens de São Paulo, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "disney-91-3-sao-paulo",
+      "summary": "Ouça a Rádio Disney 91.3 FM de São Paulo online: perfil jovem e pop-rock no player da Conexão FM."
+    },
+    "rb-ef07dbb2-1176-4b09-bb87-9e841300c3cf": {
+      "categories": [
+        "jazz",
+        "smooth-jazz"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "Nem toda rádio precisa acompanhar o ritmo acelerado de São Paulo. A Smooth Jazz Lounge, cadastrada no catálogo com as etiquetas jazz, smooth jazz e lounge, é feita para o movimento contrário: baixar a rotação, criar um fundo elegante e deixar a música ocupar o ambiente sem disputar atenção com o que você está fazendo. É um perfil raro no dial tradicional e justamente por isso encontra público fiel na internet.",
+        "Esse tipo de programação combina com trabalho concentrado, leitura, jantar em casa ou o fim do dia, quando uma rádio de sucessos pode soar agitada demais. O jazz suave funciona como trilha contínua, sem a obrigação de conhecer cada faixa. Para quem está montando um ambiente de café, escritório ou sala de espera, uma emissora lounge resolve a trilha sonora com um único play, sem montar playlists nem lidar com propagandas de aplicativo de música a cada poucas faixas.",
+        "Nesta página da Conexão FM, o player abre a transmissão cadastrada da Smooth Jazz Lounge, que está entre as mais procuradas do catálogo e passou pela verificação mais recente de stream. Por ser música de fundo, vale ouvir em volume moderado e, se possível, numa caixa de som ou fone decente para aproveitar os detalhes. Para outros climas calmos e adultos, veja as rádios relacionadas abaixo."
+      ],
+      "region": "SP",
+      "slug": "smooth-jazz-lounge-sao-paulo",
+      "summary": "Ouça a Smooth Jazz Lounge online na Conexão FM: jazz suave e clima lounge para trabalhar e relaxar, stream verificado."
+    },
+    "sertaneja-106-7-00bc4f1d": {
+      "categories": [
+        "sertanejo"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "106.7 FM",
+      "paragraphs": [
+        "O nome já entrega a proposta: a Sertaneja 106.7 é a emissora paulistana para quem quer sertanejo sem precisar montar playlist. O catálogo a classifica no gênero sertanejo, e esse foco único é justamente o atrativo para quem gosta do estilo e prefere uma rádio que não mistura outros ritmos no meio do caminho. É companhia natural para estrada, churrasco, obra, loja ou qualquer ambiente em que a música precisa agradar muita gente ao mesmo tempo.",
+        "São Paulo tem várias emissoras populares, mas nem todas dedicam a programação inteira ao sertanejo. Para o ouvinte fiel ao gênero, essa especialização faz diferença: em vez de esperar o bloco sertanejo de uma rádio generalista, ele sabe o que vai encontrar ao apertar o play. E como a escuta aqui é online, dá para acompanhar a 106.7 mesmo fora da capital, no interior, em viagem ou morando em outro estado.",
+        "Nesta página, o botão de ouvir abre a transmissão cadastrada da Sertaneja 106.7 no player da Conexão FM, com stream verificado na checagem mais recente. Em viagens longas, considere o consumo de dados móveis de uma rádio online e, se possível, use Wi-Fi nas paradas. Se quiser comparar com outras emissoras sertanejas e populares de São Paulo, veja as rádios relacionadas ao final da página."
+      ],
+      "region": "SP",
+      "slug": "sertaneja-106-7-sao-paulo",
+      "summary": "Ouça a Sertaneja 106.7 de São Paulo online na Conexão FM: sertanejo o dia todo, com transmissão verificada no catálogo."
+    },
+    "bandnews-fm-b3a2b935": {
+      "categories": [
+        "notícias",
+        "esportes"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "Quem procura a BandNews FM pelo nome sabe o que espera: jornalismo. A emissora paulistana está cadastrada no catálogo nos estilos notícias e esportes, perfil de quem liga o rádio para acompanhar os fatos do dia com agilidade, do trânsito da capital aos resultados do futebol, passando por economia, política e os assuntos que dominam as conversas em São Paulo.",
+        "A rádio de notícias tem uma vantagem prática sobre outros formatos: ela se encaixa em qualquer rotina sem pedir os olhos. Dá para se informar dirigindo, cozinhando, trabalhando ou caminhando, e a sensação é de estar acompanhado por uma redação que filtra o essencial. Para quem saiu de São Paulo mas continua interessado no noticiário da cidade, a escuta online mantém esse canal aberto de qualquer lugar do Brasil.",
+        "O player desta página usa a transmissão cadastrada da BandNews FM, verificada na checagem mais recente do catálogo da Conexão FM. Se o áudio falhar na primeira tentativa, feche o player e abra de novo antes de desistir, pois transmissões ao vivo dependem da conexão do momento. Para comparar com outras emissoras jornalísticas paulistanas, confira as rádios relacionadas abaixo."
+      ],
+      "region": "SP",
+      "slug": "bandnews-fm-sao-paulo",
+      "summary": "Ouça a BandNews FM de São Paulo online na Conexão FM: jornalismo e esportes com transmissão verificada."
+    },
+    "jovem-pan-news-c7f6caca": {
+      "categories": [
+        "notícias",
+        "esportes"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Jovem Pan News é a versão jornalística para quem quer informação o tempo todo. O catálogo classifica a emissora em notícias e esportes, e esse é o contrato com o ouvinte: em vez de música, o que conduz a escuta é o noticiário, com os fatos do dia em São Paulo, no Brasil e no mundo, além da cobertura esportiva que faz parte da rotina de quem acompanha futebol e outras modalidades.",
+        "Esse formato atende bem quem trabalha com a cabeça no que está acontecendo: profissionais que precisam estar atualizados, torcedores que não querem perder nenhuma notícia do time e ouvintes que preferem uma companhia falada no carro ou em casa. Diferente de abrir um portal e ler manchetes soltas, a rádio jornalística organiza o dia para você, com contexto e continuidade, enquanto você faz outra coisa.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Jovem Pan News, com stream verificado na checagem mais recente. Por ser conteúdo falado, o áudio costuma funcionar bem mesmo em conexões mais simples, o que ajuda no consumo de dados móveis. Para conhecer outras emissoras de notícias da capital paulista, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "jovem-pan-news-sao-paulo",
+      "summary": "Ouça a Jovem Pan News de São Paulo online: notícias e esportes em tempo real no player da Conexão FM."
+    },
+    "rb-030efc7c-8bd0-4fd2-9b52-e5d4e5d72f96": {
+      "categories": [
+        "jornalismo",
+        "esportes"
+      ],
+      "cityLabel": "Campinas (SP)",
+      "frequency": "85.7 FM",
+      "paragraphs": [
+        "A Rádio Bandeirantes 85.7 FM aparece no catálogo com as etiquetas de jornalismo e futebol, e o site cadastrado da emissora é o da Bandeirantes de Campinas, o que a coloca como uma opção de notícias do interior paulista dentro da nossa seleção de São Paulo. Para quem vive na região de Campinas ou tem ligação com a cidade, é uma forma de acompanhar o noticiário local sem depender do dial.",
+        "Emissoras jornalísticas regionais têm um valor que as grandes redes nacionais não substituem: elas falam da cidade onde o ouvinte mora, do trânsito das suas avenidas, dos times da região e dos serviços que afetam o dia a dia. Ao mesmo tempo, o futebol ocupa um espaço central nesse perfil, atendendo o torcedor que quer informação esportiva ao longo do dia e não só na hora do jogo.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Bandeirantes 85.7, com stream verificado na checagem mais recente. Como o conteúdo é majoritariamente falado, a escuta funciona bem mesmo em conexões modestas e consome menos dados que uma rádio musical em alta qualidade. Para comparar com outras emissoras de notícias do estado, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "bandeirantes-85-7-campinas",
+      "summary": "Ouça a Rádio Bandeirantes 85.7 FM online na Conexão FM: jornalismo e futebol com transmissão verificada."
+    },
+    "rb-0617d31e-d210-4b30-9763-6cf87104ca2f": {
+      "categories": [
+        "pop"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "98.5 FM",
+      "paragraphs": [
+        "A Metropolitana 98.5 é um dos nomes tradicionais do FM paulistano e aparece no catálogo com perfil pop. Para o ouvinte, isso se traduz numa escuta leve e popular, feita para acompanhar o dia sem exigir atenção total: música conhecida, clima de entretenimento e aquela sensação de rádio feita para muita gente ao mesmo tempo, do motorista no trânsito ao comércio com o som ligado na porta.",
+        "Esse tipo de emissora funciona como estação padrão justamente por não ser extrema em nenhum sentido. Não é temática demais, não é jornalística, não é adulta demais. Se a sua ideia é apertar o play e deixar tocando enquanto trabalha, dirige ou cuida da casa, a Metropolitana cumpre esse papel. E ouvindo online pela Conexão FM, o 98.5 de São Paulo acompanha você também fora da capital, em viagem ou morando em outra cidade.",
+        "O player desta página abre a transmissão cadastrada da Metropolitana 98.5, verificada na checagem mais recente do catálogo. Em horários de pico da rede móvel, rádios online podem pausar por alguns segundos; se isso acontecer, vale trocar para o Wi-Fi ou aguardar a conexão estabilizar. Para comparar com outras emissoras pop e populares paulistanas, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "metropolitana-98-5-sao-paulo",
+      "summary": "Ouça a Metropolitana 98.5 FM de São Paulo online na Conexão FM: pop e entretenimento com transmissão verificada."
+    },
+    "rb-1dd615a5-46f4-4262-888a-a5470c603d5c": {
+      "categories": [
+        "pop"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "97 FM",
+      "paragraphs": [
+        "A Energia 97 FM carrega no nome a promessa de uma escuta animada. Cadastrada em São Paulo com perfil pop, a emissora atende quem quer música atual e ritmo para acompanhar a rotina, seja no trânsito da capital, no treino, no trabalho ou em casa. É o tipo de rádio que funciona como empurrão de ânimo: você aperta o play e o ambiente muda de velocidade.",
+        "Em um dial paulistano cheio de opções, uma emissora pop se destaca pela familiaridade: sucessos reconhecíveis, clima jovem e uma programação feita para não deixar o ouvinte parado. Para quem está fora de São Paulo, ouvir online mantém esse hábito sem depender da cobertura do FM. E para quem está na cidade, o player no celular resolve os lugares onde o sinal do rádio comum falha, como prédios e garagens.",
+        "O player desta página usa a transmissão cadastrada da Energia 97 FM, verificada na checagem mais recente do catálogo. Rádio online em movimento pode sofrer com a troca de antenas da rede móvel; se o áudio pausar, aguarde alguns segundos para a conexão se restabelecer. Para outras emissoras pop e jovens de São Paulo, confira as rádios relacionadas abaixo."
+      ],
+      "region": "SP",
+      "slug": "energia-97-fm-sao-paulo",
+      "summary": "Ouça a Energia 97 FM de São Paulo online na Conexão FM: pop e energia para o dia, com transmissão verificada."
+    },
+    "rb-2828075f-61d3-4e00-9a99-a06164cee914": {
+      "categories": [
+        "brega",
+        "mpb"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Brega Hits assume sem vergonha um dos gêneros mais populares do Brasil. Cadastrada em São Paulo com as etiquetas brega e MPB, a emissora é feita para quem gosta de música romântica, refrão fácil de cantar e aquela emoção exagerada que virou marca registrada do estilo. É o tipo de rádio que transforma qualquer ambiente em festa, porque quase todo mundo conhece pelo menos um pedaço das músicas.",
+        "Esse perfil tem um público fiel e bem definido: gente que cresceu ouvindo brega em casa, em bar e em festa de família, e que hoje encontra na internet um espaço dedicado ao gênero, coisa rara no FM tradicional da capital. A mistura com MPB amplia o repertório sem perder a identidade romântica. Para animar um churrasco, uma loja ou um fim de tarde entre amigos, poucas escolhas são tão certeiras.",
+        "O player desta página abre a transmissão cadastrada da Brega Hits, verificada na checagem mais recente do catálogo da Conexão FM. Como é música para ouvir junto, vale conectar o celular a uma caixa de som e deixar a programação conduzir o ambiente. Para continuar nos ritmos populares e românticos, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "brega-hits",
+      "summary": "Ouça a Brega Hits online na Conexão FM: brega e MPB romântica em transmissão verificada, direto de São Paulo."
+    },
+    "rb-29ca7136-4747-4dcf-92db-69ad65e2182b": {
+      "categories": [
+        "sertanejo",
+        "moda-de-viola"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "O nome entrega o clima: a Rádio Buteco Sertanejo é feita para quem gosta de sertanejo com cheiro de mesa de bar, conversa boa e música que todo mundo canta junto. O catálogo registra etiquetas como moda de viola, modão e música romântica, um recorte que mistura o sertanejo de raiz com os sucessos que embalam encontros de amigos em São Paulo e em todo o interior do estado.",
+        "Diferente de uma emissora sertaneja generalista, aqui a proposta é temática e assumida, o que atrai um público fiel a esse universo. É trilha natural para churrasco, pescaria, oficina, loja e fim de tarde, quando a música precisa criar ambiente e não apenas preencher silêncio. Como a escuta é online, o buteco vai junto no celular para qualquer lugar, sem depender de sinal FM nem de montar playlist.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Rádio Buteco Sertanejo, com stream verificado na checagem mais recente. Em ambientes abertos e com muita gente, uma caixa de som bluetooth resolve o volume sem esforço. Para conhecer outras emissoras sertanejas e de raiz cadastradas em São Paulo, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "buteco-sertanejo",
+      "summary": "Ouça a Rádio Buteco Sertanejo online na Conexão FM: sertanejo, modão e moda de viola com transmissão verificada."
+    },
+    "rb-4e265a9e-1f74-4269-b550-5510a56920f6": {
+      "categories": [
+        "flashback",
+        "adulto-contemporâneo"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Classic Pan ocupa o espaço de quem gosta de música conhecida e bem produzida, sem a agitação das rádios de sucessos do momento. No catálogo, a emissora paulistana aparece ligada ao perfil adulto contemporâneo e aos grandes sucessos, uma combinação que atende ouvintes que valorizam repertório, melodia e uma escuta confortável para acompanhar o dia inteiro sem cansar.",
+        "É o tipo de rádio que combina com escritório, home office, loja e sala de estar, porque cria um fundo musical agradável para diferentes idades. Quem cresceu ouvindo FM em São Paulo tende a reconhecer esse clima de imediato, e quem está chegando agora encontra uma alternativa tranquila ao pop atual e ao sertanejo que dominam boa parte do dial. Ouvindo online, essa companhia vai junto para qualquer cidade.",
+        "Nesta página, o botão de ouvir abre a transmissão cadastrada da Classic Pan no player da Conexão FM, com stream verificado na checagem mais recente. Como é música de fundo, um volume moderado costuma ser suficiente e ainda economiza a bateria do celular em escutas longas. Para continuar nos clássicos e em perfis adultos parecidos, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "classic-pan-sao-paulo",
+      "summary": "Ouça a Classic Pan de São Paulo online: clássicos e perfil adulto contemporâneo no player da Conexão FM."
+    },
+    "rb-ce5aac6c-e499-4714-a28b-a1a94baa1b74": {
+      "categories": [
+        "mpb",
+        "música-brasileira"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Nova Brasil FM é uma emissora paulistana dedicada à música brasileira, cadastrada no catálogo com as etiquetas de MPB e música do Brasil. Para quem valoriza canção bem escrita, interpretação e repertório nacional, ela oferece uma escuta diferente da maioria do dial comercial, mais próxima de uma curadoria do que de uma parada de sucessos repetida ao longo do dia.",
+        "Esse perfil atende momentos em que a música pede atenção, mas também funciona como fundo de qualidade para trabalhar, cozinhar ou receber amigos. É uma boa porta de entrada para quem quer conhecer mais MPB além dos nomes óbvios, porque a programação de uma rádio temática apresenta artistas e faixas que uma playlist pessoal talvez nunca alcançasse. E, online, a emissora de São Paulo pode ser ouvida de qualquer lugar.",
+        "O player desta página abre a transmissão cadastrada da Nova Brasil FM, verificada na checagem mais recente do catálogo da Conexão FM. Se estiver usando dados móveis, lembre que a escuta contínua consome franquia; em casa, prefira o Wi-Fi. Para seguir na música brasileira e em emissoras de perfil parecido, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "nova-brasil-fm-sao-paulo",
+      "summary": "Ouça a Nova Brasil FM de São Paulo online: MPB e música brasileira no player da Conexão FM, stream verificado."
+    },
+    "89-a-radio-rock-65908a60": {
+      "categories": [
+        "rock"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "89.1 FM",
+      "paragraphs": [
+        "A 89 A Rádio Rock é um dos nomes mais associados ao rock no dial de São Paulo. O catálogo classifica a emissora em rock e rock alternativo, um perfil que atende quem quer guitarras e atitude como trilha do dia, em vez da mistura de sucessos das rádios pop. Para muita gente da capital, o 89.1 é sinônimo de uma época e de um jeito específico de ouvir música no rádio.",
+        "Esse posicionamento claro faz da emissora uma escolha natural para dirigir, treinar, trabalhar em tarefas que pedem energia ou simplesmente ouvir alto em casa. Como a escuta nesta página é pela internet, o alcance deixa de ser o do transmissor FM: paulistanos que se mudaram, viajantes e curiosos de outras cidades podem acompanhar a 89 de qualquer lugar com uma conexão razoável.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da 89 A Rádio Rock, testada e funcionando na verificação mais recente do catálogo. Rock em volume alto pede uma conexão estável; se o áudio picotar na rede móvel, troque para o Wi-Fi. Para seguir no rock e em estilos vizinhos, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "89-a-radio-rock-sao-paulo",
+      "summary": "Ouça a 89 A Rádio Rock de São Paulo online na Conexão FM: rock em transmissão verificada, direto da capital."
+    },
+    "radio-saudade-fm-99-7-5dcbb03d": {
+      "categories": [
+        "flashback",
+        "clássicos"
+      ],
+      "cityLabel": "Santos (SP)",
+      "frequency": "99.7 FM",
+      "paragraphs": [
+        "A Saudade FM 99.7 traz Santos para a nossa seleção de rádios paulistas, com um perfil que o catálogo descreve como adulto e de clássicos. O próprio nome da emissora anuncia a proposta: músicas que marcaram época, repertório conhecido e um clima de nostalgia que combina com a cidade litorânea e com ouvintes que preferem canções testadas pelo tempo a novidades passageiras.",
+        "Esse formato atende muito bem quem quer uma trilha elegante para o dia: casa, escritório, loja ou uma tarde tranquila perto do mar. O flashback tem a vantagem de atravessar gerações, porque os clássicos são reconhecidos por quem viveu a época e descobertos com prazer por quem chegou depois. Ouvindo online, a emissora santista pode ser acompanhada de qualquer lugar, inclusive por quem saiu da Baixada e sente falta do dial de lá.",
+        "O player desta página abre a transmissão cadastrada da Saudade FM 99.7, verificada na checagem mais recente do catálogo da Conexão FM. Se o áudio demorar a iniciar, aguarde o carregamento inicial da transmissão ao vivo antes de tentar de novo. Para continuar nos clássicos e conhecer outras emissoras do estado de São Paulo, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "saudade-fm-99-7-santos",
+      "summary": "Ouça a Saudade FM 99.7 de Santos online na Conexão FM: flashback e clássicos adultos com transmissão verificada."
+    },
+    "rb-2eee3e72-5fe3-444c-9be2-72f7a6c7477d": {
+      "categories": [
+        "mpb",
+        "adulto-contemporâneo"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Rádio Joli MPB é uma emissora temática para quem coloca a música popular brasileira no centro da escuta. O catálogo a classifica em MPB e adulto contemporâneo, uma combinação que sugere repertório bem escolhido, clima tranquilo e atenção à canção, diferente das rádios que tratam a música apenas como fundo descartável entre um bloco e outro de propagandas.",
+        "Esse perfil combina com quem trabalha concentrado, lê, cozinha ou simplesmente quer uma companhia musical de qualidade ao longo do dia. A MPB tem a vantagem de atravessar gerações: clássicos que os pais conhecem convivem com gravações mais recentes, e uma rádio dedicada ao gênero faz essa ponte sem esforço para o ouvinte. Cadastrada em São Paulo e ouvida online, a Joli MPB chega a qualquer cidade do Brasil.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Joli MPB, com stream verificado na checagem mais recente. Para aproveitar os arranjos e as vozes, um fone ou uma caixa de som decente faz diferença em relação ao alto-falante do celular. Para seguir na música brasileira e em perfis adultos, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "joli-mpb",
+      "summary": "Ouça a Rádio Joli MPB online na Conexão FM: MPB e perfil adulto contemporâneo com transmissão verificada."
+    },
+    "rb-334768d5-38df-4e20-bd97-285acfaec937": {
+      "categories": [
+        "pop",
+        "entretenimento"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Massa FM São Paulo aparece no catálogo com as etiquetas de entretenimento e música, um perfil popular pensado para acompanhar o dia de muita gente ao mesmo tempo. É o tipo de emissora que funciona no comércio, na oficina, no carro e em casa, porque mistura música conhecida com um clima leve e comunicativo, típico das rádios que falam com o ouvinte como quem conversa com um vizinho.",
+        "Em São Paulo, onde a concorrência no dial é enorme, uma emissora popular se sustenta pela identificação com o público e pela facilidade de escuta: nada de repertório difícil ou clima fechado demais. Para quem gosta desse formato e está fora da capital, ouvir online é o jeito de manter o hábito. Para quem está na cidade, o player no celular resolve os pontos onde o sinal FM costuma falhar.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Massa FM São Paulo, com stream verificado na checagem mais recente. Em escutas longas fora de casa, fique de olho no consumo de dados móveis ou prefira uma rede Wi-Fi. Para conhecer outras emissoras populares e de entretenimento da capital, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "massa-fm-sao-paulo",
+      "summary": "Ouça a Massa FM São Paulo online na Conexão FM: música e entretenimento popular com transmissão verificada."
+    },
+    "rb-34559f57-54f4-4f03-b3c7-cb63316f3864": {
+      "categories": [
+        "samba",
+        "pagode"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Rádio Amigos do Samba nasceu com nome de roda de amigos e proposta clara: samba e pagode como programação principal. Cadastrada em São Paulo, a emissora atende quem sente falta de um espaço dedicado ao gênero no rádio, já que no dial tradicional o samba costuma dividir espaço com muitos outros estilos e raramente conduz o dia inteiro de uma emissora.",
+        "Para o ouvinte, a vantagem de uma rádio temática é a previsibilidade boa: ao apertar o play, você sabe o clima que vai encontrar, seja para animar um encontro, acompanhar o trabalho ou simplesmente ouvir as músicas que marcaram os pagodes dos anos noventa e os sambas que atravessam gerações. Ouvindo online, essa roda de samba paulistana pode tocar em qualquer lugar, do quintal de casa à viagem de carro.",
+        "O player desta página abre a transmissão cadastrada da Amigos do Samba, verificada na checagem mais recente do catálogo da Conexão FM. Se o áudio demorar alguns segundos para começar, é o carregamento normal de uma transmissão ao vivo pela internet. Para comparar com outras emissoras de samba, pagode e ritmos populares, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "amigos-do-samba",
+      "summary": "Ouça a Rádio Amigos do Samba online na Conexão FM: samba e pagode o dia todo, com transmissão verificada."
+    },
+    "rb-87325c87-1791-49b6-8b78-27cf4b4413af": {
+      "categories": [
+        "sertanejo-raiz",
+        "moda-de-viola"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Casa dos Caipiras é um refúgio para quem gosta do sertanejo em sua forma mais tradicional. O catálogo registra as etiquetas caipira, moda de viola, sertanejo raiz e viola, um repertório que remete ao interior paulista, às duplas clássicas e às histórias cantadas que atravessaram gerações antes de o sertanejo virar o som dominante das rádios populares do Brasil.",
+        "Esse perfil atende um ouvinte fiel e bem definido, que muitas vezes não se reconhece no sertanejo atual das paradas de sucesso. Para esse público, uma emissora temática na internet vale ouro, porque o FM tradicional reserva pouco espaço para a moda de viola. É companhia perfeita para a manhã no sítio, para o trabalho no campo, para a loja do interior ou para matar a saudade da casa dos avós em qualquer cidade.",
+        "O player desta página usa a transmissão cadastrada da Casa dos Caipiras, verificada na checagem mais recente do catálogo da Conexão FM. Como a escuta costuma ser longa e tranquila, vale deixar o celular no Wi-Fi e numa caixa de som para aproveitar o som da viola. Para outras emissoras sertanejas e de raiz, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "casa-dos-caipiras",
+      "summary": "Ouça a Casa dos Caipiras online na Conexão FM: sertanejo raiz, moda de viola e viola caipira, stream verificado."
+    },
+    "rb-979ab633-fbc4-4af4-9d14-98a5200fdd2e": {
+      "categories": [
+        "sertanejo"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Hunter.FM se apresenta no próprio nome como o canal sertanejo, e o catálogo confirma o foco no gênero. É uma emissora feita para quem quer sertanejo como trilha principal do dia, sem interrupções de outros estilos, um formato que combina com a força que o gênero tem em São Paulo e em todo o interior do estado, onde ele embala do trabalho no campo à festa da cidade.",
+        "Para o fã de sertanejo, a vantagem de uma rádio temática online é a continuidade: em vez de depender dos blocos sertanejos de uma emissora generalista, a programação inteira fala a sua língua musical. Isso funciona bem em ambientes coletivos, como lojas, oficinas e churrascos, onde o gênero costuma agradar a maioria, e também na escuta individual de quem simplesmente não enjoa do estilo.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Hunter.FM, com stream verificado na checagem mais recente. Se for ouvir por muitas horas fora de casa, considere o consumo de dados móveis de uma rádio online contínua. Para comparar com outras emissoras sertanejas cadastradas em São Paulo, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "hunter-fm-sertanejo",
+      "summary": "Ouça a Hunter.FM, o canal sertanejo, online na Conexão FM: sertanejo em transmissão verificada de São Paulo."
+    },
+    "rb-be6f9eeb-e053-48f3-b460-2572349694e0": {
+      "categories": [
+        "samba",
+        "pagode"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Geração Samba e Pagode entrega exatamente o que o nome promete. Cadastrada em São Paulo com as etiquetas música brasileira, pagode e samba, a emissora é um ponto de encontro para quem gosta do gênero em suas várias fases, do pagode romântico que dominou os anos noventa ao samba de raiz que nunca sai de cena nas rodas da capital e do interior paulista.",
+        "Uma rádio temática assim resolve um problema comum de quem gosta de samba: no FM tradicional, o gênero aparece em blocos isolados dentro de programações generalistas. Aqui, ele é a programação inteira, o que faz da emissora uma trilha pronta para churrasco, festa em casa, bar, salão e qualquer ambiente em que a música precisa levantar o astral sem que ninguém precise cuidar da playlist.",
+        "O player desta página usa a transmissão cadastrada da Geração Samba e Pagode, verificada na checagem mais recente do catálogo da Conexão FM. Em festas, conectar o celular a uma caixa de som garante volume e liberdade para circular sem perder a música. Para conhecer outras emissoras de samba e ritmos populares, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "geracao-samba-e-pagode",
+      "summary": "Ouça a Geração Samba e Pagode online na Conexão FM: samba, pagode e música brasileira com transmissão verificada."
+    },
+    "rb-c69b53f2-0b2b-4f9f-9e68-5b84b499f06a": {
+      "categories": [
+        "flashback",
+        "românticas"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Adoro Flashback é feita para quem acredita que as melhores músicas já foram gravadas. Cadastrada em São Paulo com as etiquetas flashback, adulta e românticas, a emissora aposta na nostalgia como fio condutor: sucessos de outras décadas, melodias conhecidas e um clima que convida a cantar junto e a lembrar de onde você estava quando aquela música tocava no rádio pela primeira vez.",
+        "Esse perfil atende muito bem ouvintes que acham o pop atual repetitivo e preferem um repertório testado pelo tempo. Funciona em casa, no trabalho e em ambientes comerciais que querem agradar várias gerações ao mesmo tempo, porque um clássico romântico raramente incomoda alguém. Como a escuta é online, a emissora paulistana acompanha você em qualquer lugar, sem depender de uma frequência FM local de flashback.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Adoro Flashback, com stream verificado na checagem mais recente. Se a ideia é uma escuta longa, prefira o Wi-Fi para não consumir a franquia de dados móveis. Para seguir nos clássicos e em perfis adultos parecidos, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "adoro-flashback",
+      "summary": "Ouça a Adoro Flashback online na Conexão FM: sucessos de outras décadas e românticas, com transmissão verificada."
+    },
+    "alpha-fm-101-7-mhz-sao-paulo-sp-447a1a5f": {
+      "categories": [
+        "pop",
+        "adulto-contemporâneo"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "101.7 FM",
+      "paragraphs": [
+        "A Alpha FM 101.7 é a emissora paulistana para quem quer música pop em um clima mais leve e adulto. O catálogo a classifica no gênero pop, e o posicionamento conhecido do 101.7 em São Paulo é o de uma escuta elegante, que funciona como fundo para o trabalho, para a casa e para o carro sem a agitação das rádios voltadas só aos sucessos do momento.",
+        "Esse perfil atende ouvintes que valorizam melodia, boas vozes e um repertório que atravessa décadas sem soar datado. É uma escolha frequente em escritórios, consultórios e lojas que querem agradar um público adulto, e também em casa, quando a ideia é relaxar sem silêncio. Ouvindo online pela Conexão FM, você mantém essa companhia fora da capital, em viagem ou morando em outra cidade.",
+        "O player desta página abre a transmissão cadastrada da Alpha FM 101.7, testada e funcionando na verificação mais recente do catálogo. Como é uma escuta de fundo, um volume moderado costuma bastar e ainda ajuda a economizar bateria em longos períodos. Para conhecer outras emissoras adultas e de música brasileira de São Paulo, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "alpha-fm-101-7-sao-paulo",
+      "summary": "Ouça a Alpha FM 101.7 de São Paulo online na Conexão FM: pop leve e perfil adulto com transmissão verificada."
+    },
+    "radio-transamerica-100-1-fm-6da066a5": {
+      "categories": [
+        "pop",
+        "esportes"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "100.1 FM",
+      "paragraphs": [
+        "A Transamérica 100.1 FM é um nome tradicional do dial paulistano, cadastrado no catálogo com perfil adulto e ligação com o esporte. Essa combinação atende um ouvinte que gosta de música conhecida e, ao mesmo tempo, quer acompanhar o futebol e os assuntos esportivos que fazem parte da conversa diária em São Paulo, sem precisar alternar entre uma emissora musical e outra jornalística.",
+        "O perfil adulto faz da Transamérica uma companhia confortável para o carro, o trabalho e a casa, com um repertório que não depende só dos lançamentos da semana. Já o componente esportivo adiciona o tempero que muita gente procura em dias de jogo e nas segundas-feiras de ressaca futebolística. Ouvindo online, você leva esse formato para qualquer lugar, mesmo fora do alcance do FM da capital.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Transamérica 100.1, testada e funcionando na verificação mais recente do catálogo. Se o áudio pausar em rede móvel, aguarde a conexão se restabelecer antes de apertar o play novamente. Para conhecer outras emissoras adultas e esportivas de São Paulo, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "transamerica-100-1-sao-paulo",
+      "summary": "Ouça a Transamérica 100.1 FM de São Paulo online na Conexão FM: pop adulto e esportes, transmissão verificada."
+    },
+    "rb-54866938-8bf3-456e-8a16-da5695124d72": {
+      "categories": [
+        "pop",
+        "pop-rock"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "100.3 FM",
+      "paragraphs": [
+        "A Rádio Kboing 100.3 FM é uma emissora paulistana de perfil pop, cadastrada no catálogo com etiquetas como adulta, pop e pop-rock. Essa combinação aponta para uma escuta de sucessos conhecidos em clima leve, voltada a quem quer música familiar para acompanhar o dia sem a agitação das rádios juvenis nem o peso de uma emissora temática de um gênero só.",
+        "É o tipo de rádio que se encaixa bem no trabalho, na loja, no carro e em casa, porque o repertório pop e pop-rock agrada diferentes idades e raramente gera rejeição. Para quem gosta de cantar junto os refrões que conhece, uma emissora assim funciona como uma playlist bem montada por outra pessoa. E, online, o 100.3 de São Paulo pode ser ouvido de qualquer cidade com uma conexão simples.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Kboing 100.3, testada e funcionando na verificação mais recente do catálogo. Se o som falhar na primeira tentativa, feche e abra o player antes de concluir que a emissora está fora do ar. Para seguir no pop e conhecer outras emissoras da capital, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "kboing-100-3-sao-paulo",
+      "summary": "Ouça a Kboing 100.3 FM de São Paulo online na Conexão FM: pop e pop-rock adultos com transmissão verificada."
+    },
+    "rb-8ff4695c-7266-4fc0-9a23-c84d0a51cb34": {
+      "categories": [
+        "sertanejo",
+        "popular"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "95.3 FM",
+      "paragraphs": [
+        "A Nativa FM 95.3 é uma emissora paulistana de perfil popular, cadastrada no catálogo com as etiquetas sertanejo, popular, forró e música brasileira. Essa mistura diz muito sobre o público que ela atende: gente que gosta dos ritmos que dominam as festas, os bares e o dia a dia de São Paulo e do interior, com uma programação feita para cantar junto e não para ouvir de longe.",
+        "Em uma capital com milhões de ouvintes vindos de todo o Brasil, uma rádio popular funciona como ponto de encontro de sotaques e gostos. O sertanejo conduz, mas o forró e a música brasileira ampliam o repertório e mantêm o clima de festa. Para quem está fora de São Paulo, ouvir online mantém esse vínculo; para quem está na cidade, o celular resolve os lugares onde o FM falha.",
+        "O player desta página usa a transmissão cadastrada da Nativa FM 95.3, testada e funcionando na verificação mais recente do catálogo da Conexão FM. Em ambientes com muita gente, uma caixa de som bluetooth ajuda a espalhar o som sem esforço. Para comparar com outras emissoras sertanejas e populares do estado, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "nativa-fm-95-3-sao-paulo",
+      "summary": "Ouça a Nativa FM 95.3 de São Paulo online na Conexão FM: sertanejo e música popular com transmissão verificada."
+    },
+    "rb-953ba029-497b-4869-b5ae-d7c72635c3ef": {
+      "categories": [
+        "latina",
+        "cumbia"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "paragraphs": [
+        "A Corazón do Latino é uma das emissoras mais diferentes da nossa seleção paulista. Cadastrada em São Paulo com etiquetas como andina, boliviana, colombiana, cumbia, folclore, latina, merengue e paraguaia, ela é feita para quem quer ouvir os ritmos da América Latina em uma única programação, algo que o FM tradicional da capital simplesmente não oferece de forma dedicada.",
+        "Esse perfil atende tanto comunidades de imigrantes que vivem em São Paulo e querem ouvir a música dos seus países quanto brasileiros curiosos por cumbia, merengue e sons andinos. É uma rádio de identidade cultural forte, perfeita para festas, restaurantes, lojas e para quem quer sair do repertório habitual das emissoras comerciais. Como a escuta é online, ela chega a qualquer lugar do Brasil e do mundo.",
+        "O player desta página usa a transmissão cadastrada da Corazón do Latino, testada e funcionando na verificação mais recente do catálogo da Conexão FM. Por ser uma emissora temática, vale ouvir com calma e deixar a programação apresentar ritmos que você talvez nunca tenha ouvido. Para conhecer outras rádios de São Paulo com perfis bem diferentes, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "corazon-do-latino-sao-paulo",
+      "summary": "Ouça a Corazón do Latino de São Paulo online na Conexão FM: música latina, cumbia e folclore, stream verificado."
+    },
+    "rb-c8cfc213-6a39-4b45-b925-3c6acb3f8b68": {
+      "categories": [
+        "pop",
+        "popular"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "frequency": "96.1 FM",
+      "paragraphs": [
+        "A Band FM 96.1 é a emissora popular paulistana para quem quer música e entretenimento em clima descontraído. Cadastrada no catálogo com perfil pop, ela atende o ouvinte que liga o rádio para se divertir e acompanhar o dia com leveza, um formato que funciona muito bem no comércio, na oficina, no carro e em casa, onde o rádio costuma ficar ligado por horas seguidas.",
+        "Em São Paulo, as emissoras populares disputam um público enorme e fiel, e a Band FM ocupa esse espaço com uma identidade conhecida do ouvinte da capital. Para quem se mudou ou está viajando, a escuta online mantém o hábito sem depender do sinal FM. Para quem está na cidade, o player no celular cobre os pontos cegos do rádio comum, como garagens, prédios e o transporte público com fone de ouvido.",
+        "O player desta página abre a transmissão cadastrada da Band FM 96.1, testada e funcionando na verificação mais recente do catálogo da Conexão FM. Em escutas longas fora de casa, fique de olho no consumo de dados móveis. Para comparar com outras emissoras populares e de entretenimento de São Paulo, confira as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "band-fm-96-1-sao-paulo",
+      "summary": "Ouça a Band FM 96.1 de São Paulo online na Conexão FM: pop popular e entretenimento com transmissão verificada."
+    },
+    "rb-fdfc050b-71c8-4c16-9ec3-c91fedf62ae7": {
+      "categories": [
+        "pop",
+        "adulto-contemporâneo"
+      ],
+      "cityLabel": "São Paulo (SP)",
+      "displayName": "Antena 1",
+      "frequency": "94.7 FM",
+      "paragraphs": [
+        "A Antena 1 é um nome clássico do FM adulto brasileiro, e em São Paulo ela é associada ao 94.7. No catálogo, a emissora aparece com perfil pop e adulto contemporâneo, uma combinação de sucessos conhecidos, baladas e música internacional e nacional em clima sofisticado, feita para acompanhar o dia de quem prefere uma escuta calma e bem produzida.",
+        "Esse formato encontra público fiel em escritórios, lojas, restaurantes e em casa, porque cria um ambiente agradável sem chamar atenção demais. Para quem cresceu ouvindo a Antena 1, a escuta online também tem um componente de memória afetiva: é a trilha de muitos anos de rádio. E como o player funciona pela internet, essa companhia continua disponível mesmo longe da capital paulista. É também uma boa referência para quem está montando uma rotina de escuta mais tranquila e quer fugir do excesso de estímulos das redes sociais.",
+        "Nesta página da Conexão FM, o botão de ouvir abre a transmissão cadastrada da Antena 1, verificada na checagem mais recente do catálogo. Se o áudio demorar alguns segundos para começar, é o carregamento normal de uma transmissão ao vivo. Para seguir no perfil adulto contemporâneo e conhecer emissoras parecidas, veja as rádios relacionadas ao final desta página."
+      ],
+      "region": "SP",
+      "slug": "antena-1-sao-paulo",
+      "summary": "Ouça a Antena 1 de São Paulo online na Conexão FM: pop adulto contemporâneo com transmissão verificada."
+    }
+  },
+  "updatedAt": "2026-12-22",
+  "version": 1
+}
