@@ -20,6 +20,8 @@ Site estático responsivo para descobrir e ouvir rádios online, sem APIs pagas,
 - Política de privacidade atualizada para os recursos atuais, incluindo as divulgações do Google AdSense
 - Página pública de contato e links de atendimento no rodapé
 - Sitemap XML com páginas públicas úteis; páginas de emissoras sem descrição oficial substancial ficam fora da indexação
+- Curadoria editorial em `data/editorial.json`: rádios selecionadas (lote inicial do estado de São Paulo) ganham texto próprio, slug legível, indexação, entrada no sitemap e redirect 301 do slug antigo via `_redirects` gerado. As demais páginas seguem `noindex`
+- Base pública configurável por `SITE_URL` no gerador de páginas (padrão `https://radio-conexao-fm.pages.dev`); passo a passo da troca para domínio próprio em `docs/DOMINIO.md`
 - Guias originais sobre catálogo, consumo de internet e uso de rádio online
 - Acessibilidade: foco de teclado visível e suporte a movimento reduzido
 - Manifesto web para facilitar a instalação em dispositivos compatíveis
