@@ -12,7 +12,8 @@ const station = {
   country_code: "BR",
   categories: ["pop", "flashback"],
   logo_url: "https://example.com/logo.png",
-  website_url: "https://example.com"
+  website_url: "https://example.com",
+  stream_url: "https://stream.example.com/live.mp3"
 };
 
 test("escapa conteúdo fornecido pelo catálogo", () => {
@@ -26,15 +27,16 @@ test("gera página individual com SEO e conteúdo visível antes do JavaScript",
   assert.match(html, /rel="canonical" href="https:\/\/radio-conexao-fm\.pages\.dev\/radio\/radio-teste\//);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /<style id="radio-page-styles">[\s\S]*\.listen\{[\s\S]*<\/style>/);
-  assert.match(html, /<h1>Rádio &lt;Teste&gt; &amp; Cia<\/h1>\s*<button class="listen" type="button" data-open-station-player data-station-id="db-radio-teste">▶ Ouvir rádio<\/button>/);
+  assert.match(html, /<h1>Rádio &lt;Teste&gt; &amp; Cia<\/h1>\s*<div class="station-player" data-station-player data-stream-url="https:\/\/stream\.example\.com\/live\.mp3"/);
+  assert.match(html, /id="stationPlayToggle" aria-pressed="false">▶ Ouvir rádio<\/button>/);
+  assert.match(html, /<audio id="stationAudio" preload="none"><\/audio>/);
+  assert.match(html, /src="\/assets\/js\/stream-recovery\.js\?v=20261222b"/);
   assert.match(html, /Campinas, SP/);
   assert.match(html, /name="robots" content="noindex,follow"/);
   assert.match(html, /Esta página reúne os dados disponíveis no catálogo/);
   assert.doesNotMatch(html, /Sobre a Rádio &lt;Teste&gt; &amp; Cia/);
   assert.match(html, /Estilos musicais/);
-  assert.match(html, /stationPlayerOverlay/);
-  assert.match(html, /frame\.src="\/?\?station="\+encodeURIComponent\(id\)\+"&autoplay=1&openPlayer=1"/);
-  assert.match(html, /station-player-frame/);
+  assert.doesNotMatch(html, /stationPlayerOverlay|station-player-frame|Voltar à rádio|<iframe/);
   assert.doesNotMatch(html, /radio\.html\?station=/);
   assert.match(html, /https:\/\/example\.com\/logo\.png/);
 });
@@ -217,7 +219,7 @@ test("página curada é indexável, usa slug legível e texto próprio sem descr
   const html = buildStationPage(curated);
   assert.match(html, /name="robots" content="index,follow"/);
   assert.match(html, /rel="canonical" href="https:\/\/radio-conexao-fm\.pages\.dev\/radio\/radio-teste-campinas\/"/);
-  assert.match(html, /data-station-id="db-rb-12345678-1234-1234-1234-123456789abc"/);
+  assert.match(html, /data-station-player data-stream-url="https:\/\/stream\.example\.com\/live\.mp3"/);
   assert.match(html, /Ouvir Rádio &lt;Teste&gt; &amp; Cia online/);
   assert.match(html, /Campinas \(SP\)/);
   assert.match(html, /98\.7 FM/);
@@ -285,4 +287,14 @@ test("coleções cidade/gênero só com rádios curadas suficientes e entram no 
   assert.throws(() => buildCollections(stations, { collections: [
     { slug: "radio-rock-online", title: "Rock", match: { categories: ["rock"] }, paragraphs: editorialEntry.paragraphs }
   ] }), /página fina/);
+});
+
+test("player inline: sem stream https válido, botão desabilitado e página intacta", () => {
+  for (const stream_url of ["http://stream.example.com/live", "", "https://127.0.0.1/live"]) {
+    const html = buildStationPage({ ...station, stream_url });
+    assert.match(html, /id="stationPlayToggle" disabled/);
+    assert.match(html, /Transmissão online indisponível no momento/);
+    assert.doesNotMatch(html, /data-stream-url="http:/);
+    assert.match(html, /rel="canonical"/);
+  }
 });
